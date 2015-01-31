@@ -5,7 +5,7 @@ This is a description of this class
 
 | Visibility | Function |
 |:-----------|:---------|
-| public     | function someFunc(<em>string</em> $str, <em>array</em> $array=array()) : <em>Acme\OtherObject</em> <br /> This is a function description |
+| public     | <strong>function someFunc(</strong><em>string</em> <strong>$str</strong>, <em>array</em> <strong>$array=array())</strong> : <em>Acme\OtherObject</em> <br /> This is a function description |
 
 ## Class: Acme\OtherObject
 
@@ -13,4 +13,6 @@ Perhaps a description of this class
 
 | Visibility | Function |
 |:-----------|:---------|
-| public     | function someFunc(<em>string</em> $str, <em>array</em> $array=array()) : <em>bool</em> |
+| public     | <strong>function someFunc(</strong><em>string</em> <strong>$str)</strong> : <em>bool</em>  |
+| public     | <strike>function otherFunc(<em>string</em> $str) : <em>bool</em></strike> <br /> This class is marked as deprecated |
+| protected |  <strong>function someOtherFunc()</strong> : <em>int</em>  |
