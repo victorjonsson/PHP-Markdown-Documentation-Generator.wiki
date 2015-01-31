@@ -1,3 +1,8 @@
+### Classes
+- [Acme\MyObject](#class-acmemyobject)
+- [Acme\OtherObject](#class-acmeotherobject)
+
+
 ## Class: Acme\OtherObject
 
 Perhaps a description of this class
