@@ -110,7 +110,7 @@
 
 | Visibility | Function |
 |:-----------|:---------|
-| public | abstract getClassEntity()</strong> : <em>[\PHPDocsMD\ClassEntity](#class-phpdocsmdclassentity)</em> |
+| public | <strong>abstract getClassEntity()</strong> : <em>[\PHPDocsMD\ClassEntity](#class-phpdocsmdclassentity)</em> |
 
 <hr /> 
 ### Class: PHPDocsMD\Console\CLI
