@@ -23,6 +23,16 @@
 - [Arlima_TemplateObjectCreator](#class-arlima_templateobjectcreator)
 - [Arlima_TemplatePathResolver](#class-arlima_templatepathresolver)
 - [Arlima_Utils](#class-arlima_utils)
+- [Arlima_WP_AbstractAdminPage](#class-arlima_wp_abstractadminpage)
+- [Arlima_WP_Ajax](#class-arlima_wp_ajax)
+- [Arlima_WP_Cache](#class-arlima_wp_cache)
+- [Arlima_WP_Facade](#class-arlima_wp_facade)
+- [Arlima_WP_ImageVersionManager](#class-arlima_wp_imageversionmanager)
+- [Arlima_WP_Page_Edit](#class-arlima_wp_page_edit)
+- [Arlima_WP_Page_Main](#class-arlima_wp_page_main)
+- [Arlima_WP_Page_Settings](#class-arlima_wp_page_settings)
+- [Arlima_WP_Plugin](#class-arlima_wp_plugin)
+- [Arlima_WP_Widget](#class-arlima_wp_widget)
 - [Arlima_WPLoop](#class-arlima_wploop)
 
 <hr /> 
@@ -458,6 +468,257 @@
 | public static | <strong>timeStamp()</strong> : <em>int</em><br /><em>Get unix timestamp</em> |
 | public static | <strong>versionNumberToFloat(</strong><em>string</em> <strong>$num</strong>)</strong> : <em>float</em> |
 | public static | <strong>warnAboutDeprecation(</strong><em>string</em> <strong>$func</strong>, <em>string</em> <strong>$new</strong>)</strong> : <em>void</em> |
+
+<hr /> 
+### Class: Arlima_WP_AbstractAdminPage (abstract)
+
+> Base class extended by classes representing admin pages in wordpress.  Using this class reduces the amount of code that needs to be written when wanting to have several admin pages in a plugin. It also reduces code duplication that appears when having several admin pages in one plugin.
+
+| Visibility | Function |
+|:-----------|:---------|
+| public | <strong>__construct(</strong><em>[\Arlima_WP_Plugin](#class-arlima_wp_plugin)</em> <strong>$arlima_plugin</strong>)</strong> : <em>void</em> |
+| public | <strong>capability()</strong> : <em>string</em><br /><em>User capability needed to visit this page</em> |
+| public | <strong>enqueueScripts()</strong> : <em>void</em><br /><em>Enqueue's the scripts returned by Arlima_AbstractAdminPage::scripts()</em> |
+| public | <strong>enqueueStyles()</strong> : <em>void</em><br /><em>Enqueue's the stylesheets returned by Arlima_AbstractAdminPage::styleSheets()</em> |
+| public | <strong>abstract getMenuName()</strong> : <em>mixed</em><br /><em>Menu name of this plugin</em> |
+| public | <strong>abstract getName()</strong> : <em>mixed</em><br /><em>Name of this page</em> |
+| public | <strong>getPlugin()</strong> : <em>Arlima_WP_Plugin</em> |
+| public | <strong>icon()</strong> : <em>string</em><br /><em>Only used when parentSlug() returns empty string</em> |
+| public | <strong>loadPage()</strong> : <em>mixed</em><br /><em>Loads the view of this page</em> |
+| public static | <strong>outputLessJS()</strong> : <em>void</em> |
+| public | <strong>abstract parentSlug()</strong> : <em>string</em><br /><em>Menu slug of parent page. Return empty string to set as parent page</em> |
+| public | <strong>registerPage()</strong> : <em>void</em><br /><em>Registers the page and enqueue's the js and css in case this page is being visited.</em> |
+| protected | <strong>requestedAdminPage()</strong> : <em>string|bool</em> |
+| public | <strong>scripts()</strong> : <em>array</em> |
+| public | <strong>setPlugin(</strong><em>mixed</em> <strong>$plugin</strong>)</strong> : <em>void</em> |
+| public | <strong>abstract slug()</strong> : <em>string</em><br /><em>slug used for this admin page</em> |
+| public | <strong>styleSheets()</strong> : <em>array</em> |
+
+<hr /> 
+### Class: Arlima_WP_Ajax
+
+> Class that has all wp ajax functions used by this plugin. Important that you don't use closures or any other php features that isn't available in php 5.2 in this file
+
+| Visibility | Function |
+|:-----------|:---------|
+| public | <strong>__construct(</strong><em>[\Arlima_WP_Plugin](#class-arlima_wp_plugin)</em> <strong>$arlima_plugin</strong>)</strong> : <em>void</em> |
+| public | <strong>checkForLaterVersion()</strong> : <em>void</em><br /><em>Checks if there is a later version of the list that's about to be saved</em> |
+| public | <strong>connectAttachmentToPost()</strong> : <em>void</em><br /><em>Connect wordpress attachment to post</em> |
+| public | <strong>deleteListVersion()</strong> : <em>void</em><br /><em>Deletes a list version</em> |
+| public | <strong>duplicateImage()</strong> : <em>void</em><br /><em>Make copy of an wordpress attachment</em> |
+| protected | <strong>getArticlesFromRequest()</strong> : <em>array|mixed</em> |
+| public | <strong>getAttachedImages()</strong> : <em>mixed</em><br /><em>Get post attachments</em> |
+| public | <strong>getListSetup()</strong> : <em>mixed</em><br /><em>Get the list setup for currently logged in user</em> |
+| public | <strong>getPost()</strong> : <em>mixed</em><br /><em>Get wordpress posts in json format</em> |
+| public | <strong>getScissors()</strong> : <em>mixed</em> |
+| public | <strong>importList()</strong> : <em>void</em><br /><em>Import an external arlima list or RSS feed</em> |
+| public | <strong>initActions()</strong> : <em>void</em><br /><em>Setup all ajax functions</em> |
+| protected | <strong>listToJSON(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>, <em>string</em> <strong>$preview_url</strong>, <em>int</em> <strong>$preview_width</strong>)</strong> : <em>mixed|string|void</em> |
+| public | <strong>loadListData()</strong> : <em>mixed</em><br /><em>Fetches an arlima list and outputs it in widget form</em> |
+| public | <strong>prependArticle()</strong> : <em>void</em><br /><em>Prepend an article to the top of a list</em> |
+| public | <strong>printCustomTemplates()</strong> : <em>void</em><br /><em>Get arlima templates</em> |
+| public | <strong>queryPosts()</strong> : <em>void</em><br /><em>Search for posts</em> |
+| public | <strong>removeImageVersions()</strong> : <em>void</em><br /><em>Removes all arlima image versions (nothing will happen if WP version < 3.5)</em> |
+| public | <strong>saveExternalImage()</strong> : <em>void</em><br /><em>Side load an external image and attach it to post</em> |
+| public | <strong>saveImage()</strong> : <em>void</em> |
+| public | <strong>saveJsLog()</strong> : <em>void</em> |
+| public | <strong>saveList()</strong> : <em>void</em><br /><em>Save a new version of a list</em> |
+| public | <strong>saveListSetup()</strong> : <em>void</em><br /><em>Saves the user setup (lists to load on startup and their position and size)</em> |
+| public | <strong>updateArticle()</strong> : <em>void</em> |
+| public | <strong>updateListVersion()</strong> : <em>void</em><br /><em>Update a specific version of a list</em> |
+
+<hr /> 
+### Class: Arlima_WP_Cache
+
+> Wrapper for wp_cache functions.
+
+| Visibility | Function |
+|:-----------|:---------|
+| public | <strong>delete(</strong><em>string</em> <strong>$key</strong>)</strong> : <em>bool</em> |
+| public | <strong>get(</strong><em>string</em> <strong>$key</strong>)</strong> : <em>bool|mixed</em> |
+| public | <strong>set(</strong><em>mixed</em> <strong>$key</strong>, <em>mixed</em> <strong>$val</strong>, <em>int</em> <strong>$expires</strong>)</strong> : <em>void</em> |
+
+<hr /> 
+### Class: Arlima_WP_Facade
+| Visibility | Function |
+|:-----------|:---------|
+| public | <strong>__construct(</strong><em>mixed/null</em> <strong>$wpdb=null</strong>)</strong> : <em>void</em> |
+| public | <strong>applyFilters()</strong> : <em>void</em> |
+| public | <strong>currentVisitorCanEdit()</strong> : <em>void</em> |
+| public | <strong>dbDelta(</strong><em>mixed</em> <strong>$sql</strong>)</strong> : <em>void</em> |
+| public | <strong>dbEscape(</strong><em>mixed</em> <strong>$input</strong>)</strong> : <em>void</em> |
+| public | <strong>doAction()</strong> : <em>void</em> |
+| public | <strong>flushCaches()</strong> : <em>void</em> |
+| public | <strong>generateImageVersion(</strong><em>string</em> <strong>$url</strong>, <em>array</em> <strong>$dimension</strong>, <em>int</em> <strong>$img_id</strong>)</strong> : <em>string</em> |
+| public | <strong>getArlimaArticleImageFromPost(</strong><em>mixed</em> <strong>$id</strong>)</strong> : <em>mixed</em> |
+| public | <strong>getBaseURL()</strong> : <em>mixed</em> |
+| public | <strong>getContentOfPostInGlobalScope()</strong> : <em>mixed</em> |
+| public | <strong>getDBPrefix()</strong> : <em>mixed</em> |
+| public | <strong>getDefaultListAttributes()</strong> : <em>array</em> |
+| public | <strong>getExcerpt(</strong><em>mixed</em> <strong>$post_id</strong>, <em>mixed</em> <strong>$excerpt_length=35</strong>, <em>string</em> <strong>$allowed_tags=''</strong>)</strong> : <em>mixed</em> |
+| public | <strong>getFileURL(</strong><em>mixed</em> <strong>$file</strong>)</strong> : <em>mixed</em> |
+| public | <strong>getImageData(</strong><em>mixed</em> <strong>$img_id</strong>)</strong> : <em>mixed</em> |
+| public | <strong>getImageURL(</strong><em>mixed</em> <strong>$img_id</strong>)</strong> : <em>mixed</em> |
+| public | <strong>getImportedLists()</strong> : <em>mixed</em> |
+| public | <strong>getPageEditURL(</strong><em>mixed</em> <strong>$page_id</strong>)</strong> : <em>mixed</em> |
+| public | <strong>getPageIdBySlug(</strong><em>mixed</em> <strong>$slug</strong>)</strong> : <em>mixed</em> |
+| public | <strong>getPostIDInLoop()</strong> : <em>mixed</em> |
+| public | <strong>getPostInGlobalScope()</strong> : <em>mixed</em> |
+| public | <strong>getPostTimeStamp(</strong><em>mixed</em> <strong>$p</strong>)</strong> : <em>mixed</em> |
+| public | <strong>getPostURL(</strong><em>mixed</em> <strong>$id</strong>)</strong> : <em>mixed</em> |
+| public | <strong>getQueriedPageId()</strong> : <em>mixed</em> |
+| public | <strong>getRelationData(</strong><em>int</em> <strong>$post_id</strong>)</strong> : <em>array|bool</em><br /><em>Returns false if not relation is made</em> |
+| public | <strong>havePostsInLoop()</strong> : <em>bool</em> |
+| public | <strong>humanTimeDiff(</strong><em>mixed</em> <strong>$time</strong>)</strong> : <em>void</em> |
+| public | <strong>initLocalization()</strong> : <em>void</em> |
+| public | <strong>isPreloaded(</strong><em>mixed</em> <strong>$id</strong>)</strong> : <em>bool</em> |
+| public | <strong>loadExternalURL(</strong><em>mixed</em> <strong>$url</strong>)</strong> : <em>mixed</em> |
+| public | <strong>loadRelatedPages(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>)</strong> : <em>stdClass[]</em> |
+| public | <strong>loadRelatedWidgets(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>)</strong> : <em>array</em><br /><em>Returns an array with info about widgets that's related to the list</em> |
+| public | <strong>postToArlimaArticle(</strong><em>\int/object</em> <strong>$post</strong>, <em>array</em> <strong>$override=array()</strong>)</strong> : <em>array</em> |
+| public | <strong>preLoadPosts(</strong><em>mixed</em> <strong>$post_ids</strong>)</strong> : <em>void</em> |
+| public | <strong>prepare(</strong><em>mixed</em> <strong>$sql</strong>, <em>mixed</em> <strong>$params</strong>)</strong> : <em>void</em> |
+| public | <strong>prepareForPostLoop(</strong><em>mixed</em> <strong>$list</strong>)</strong> : <em>void</em> |
+| public | <strong>relate(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>, <em>mixed</em> <strong>$post_id</strong>, <em>mixed</em> <strong>$attr</strong>)</strong> : <em>void</em> |
+| public | <strong>removeAllRelations(</strong><em>mixed</em> <strong>$list</strong>)</strong> : <em>void</em><br /><em>Remove all relations for given list</em> |
+| public | <strong>removeImportedList(</strong><em>mixed</em> <strong>$url</strong>)</strong> : <em>void</em> |
+| public | <strong>removeRelation(</strong><em>int</em> <strong>$post_id</strong>)</strong> : <em>void</em> |
+| public | <strong>resetAfterPostLoop()</strong> : <em>void</em> |
+| public | <strong>runSQLQuery(</strong><em>mixed</em> <strong>$sql</strong>)</strong> : <em>void</em> |
+| public | <strong>sanitizeText(</strong><em>mixed</em> <strong>$txt</strong>, <em>string</em> <strong>$allowed=''</strong>)</strong> : <em>void</em> |
+| public | <strong>saveImportedLists(</strong><em>mixed</em> <strong>$lists</strong>)</strong> : <em>void</em> |
+| public | <strong>scheduleEvent(</strong><em>mixed</em> <strong>$schedule_time</strong>, <em>mixed</em> <strong>$event</strong>, <em>mixed</em> <strong>$args</strong>)</strong> : <em>void</em> |
+| public | <strong>setPostInGlobalScope(</strong><em>mixed</em> <strong>$post</strong>)</strong> : <em>void</em> |
+
+*This class implements Arlima_CMSInterface*
+
+<hr /> 
+### Class: Arlima_WP_ImageVersionManager
+
+> Class that creates image versions (of any size) on the fly.
+
+| Visibility | Function |
+|:-----------|:---------|
+| public | <strong>__construct(</strong><em>int</em> <strong>$id</strong>, <em>[\Arlima_WP_Plugin](#class-arlima_wp_plugin)/int</em> <strong>$plugin_or_img_quality=100</strong>)</strong> : <em>void</em> |
+| public | <strong>getVersionFile(</strong><em>int</em> <strong>$max_width</strong>)</strong> : <em>array With relative file path and timestamp when first image version was created</em> |
+| public | <strong>getVersionURL(</strong><em>int</em> <strong>$max_width</strong>)</strong> : <em>string</em><br /><em>Generates a new version</em> |
+| public | <strong>getVersions(</strong><em>\array/null</em> <strong>$meta=null</strong>, <em>bool</em> <strong>$as_url=false</strong>)</strong> : <em>array</em><br /><em>Get paths to all generated arlima version</em> |
+| public static | <strong>registerFilters()</strong> : <em>void</em><br /><em>Removes all generated versions when attachments gets deleted</em> |
+| public static | <strong>removeVersions(</strong><em>mixed/int</em> <strong>$attach_id=null</strong>)</strong> : <em>void</em><br /><em>Removes all image versions created for given attachment</em> |
+
+<hr /> 
+### Class: Arlima_WP_Page_Edit
+| Visibility | Function |
+|:-----------|:---------|
+| public | <strong>addFormValidation()</strong> : <em>void</em> |
+| public | <strong>capability()</strong> : <em>void</em> |
+| public | <strong>enqueueScripts()</strong> : <em>void</em> |
+| public | <strong>getMenuName()</strong> : <em>mixed</em> |
+| public | <strong>getName()</strong> : <em>mixed</em> |
+| public | <strong>parentSlug()</strong> : <em>void</em> |
+| public | <strong>scripts()</strong> : <em>void</em> |
+| public | <strong>slug()</strong> : <em>void</em> |
+| public | <strong>styleSheets()</strong> : <em>void</em> |
+
+*This class extends Arlima_WP_AbstractAdminPage*
+
+<hr /> 
+### Class: Arlima_WP_Page_Main
+| Visibility | Function |
+|:-----------|:---------|
+| public | <strong>addTemplateLoadingJS()</strong> : <em>void</em><br /><em>Will output javascript that loads all jQuery templates from backend</em> |
+| public | <strong>echoFormatColorStyleTag()</strong> : <em>void</em> |
+| public | <strong>enqueueScripts()</strong> : <em>void</em> |
+| public | <strong>enqueueStyles()</strong> : <em>void</em> |
+| public | <strong>getMenuName()</strong> : <em>mixed</em> |
+| public | <strong>getName()</strong> : <em>mixed</em> |
+| public | <strong>icon()</strong> : <em>void</em> |
+| public | <strong>mceButtons1(</strong><em>mixed</em> <strong>$buttons</strong>)</strong> : <em>mixed</em> |
+| public | <strong>mceButtons2(</strong><em>mixed</em> <strong>$buttons</strong>)</strong> : <em>mixed</em> |
+| public | <strong>mcePlugin(</strong><em>mixed</em> <strong>$plugin_array</strong>)</strong> : <em>mixed</em> |
+| public | <strong>parentSlug()</strong> : <em>void</em> |
+| public | <strong>scripts()</strong> : <em>void</em> |
+| public | <strong>slug()</strong> : <em>void</em> |
+| public | <strong>styleSheets()</strong> : <em>void</em> |
+
+*This class extends Arlima_WP_AbstractAdminPage*
+
+<hr /> 
+### Class: Arlima_WP_Page_Settings
+| Visibility | Function |
+|:-----------|:---------|
+| public | <strong>capability()</strong> : <em>void</em> |
+| public | <strong>getMenuName()</strong> : <em>mixed</em> |
+| public | <strong>getName()</strong> : <em>mixed</em> |
+| public | <strong>parentSlug()</strong> : <em>void</em> |
+| public | <strong>scripts()</strong> : <em>void</em> |
+| public | <strong>slug()</strong> : <em>void</em> |
+| public | <strong>styleSheets()</strong> : <em>void</em> |
+
+*This class extends Arlima_WP_AbstractAdminPage*
+
+<hr /> 
+### Class: Arlima_WP_Plugin
+
+> Utility class for the Arlima plugin.
+
+| Visibility | Function |
+|:-----------|:---------|
+| public | <strong>__construct(</strong><em>mixed</em> <strong>$sys=null</strong>)</strong> : <em>void</em> |
+| public | <strong>addAdminJavascriptVars(</strong><em>mixed</em> <strong>$handle</strong>)</strong> : <em>void</em> |
+| public | <strong>addAttachmentMetaBox()</strong> : <em>void</em><br /><em>Adds attachment meta box</em> |
+| public | <strong>addExportFeeds()</strong> : <em>void</em><br /><em>Adds arlima export feed to Wordpress</em> |
+| public | <strong>addMetaBox()</strong> : <em>void</em><br /><em>Adds meta box to post edit/create page</em> |
+| public | <strong>addTemplateCSS()</strong> : <em>void</em><br /><em>Will enqueue the css for the presentation of articles in an arlima list. There is two ways to add the template CSS. Old way:    return URL to css file in filter arlima_template_css. The css file will be added to the header in arlima admin New way:    return array with URL´s to stylesheets that will be added to iframe in arlima admin</em> |
+| public | <strong>adminBar()</strong> : <em>void</em> |
+| public | <strong>adminInitHook()</strong> : <em>void</em><br /><em>Function called on init in wp-admin</em> |
+| public | <strong>adminMenu()</strong> : <em>void</em><br /><em>Creates the menu in wp-admin for this plugin</em> |
+| public | <strong>arlimaListShortCode(</strong><em>array</em> <strong>$attr</strong>)</strong> : <em>string</em><br /><em>Short code for arlima</em> |
+| public | <strong>attachmentMetaBox()</strong> : <em>void</em><br /><em>Outputs HTML content of arlima versions meta box</em> |
+| public static | <strong>classLoader(</strong><em>string</em> <strong>$class</strong>)</strong> : <em>void</em><br /><em>Class loader that either tries to load the class from arlima class directory or template engine directory</em> |
+| public | <strong>commonInitHook()</strong> : <em>void</em><br /><em>Init hook taking place in both wp-admin and theme</em> |
+| public static | <strong>deactivate()</strong> : <em>void</em><br /><em>Deactivation procedure for this plugin - Removes feed from wp_rewrite</em> |
+| public | <strong>displayArlimaList(</strong><em>mixed</em> <strong>$content</strong>)</strong> : <em>void</em> |
+| public | <strong>getSetting(</strong><em>string</em> <strong>$name</strong>, <em>bool</em> <strong>$default=false</strong>)</strong> : <em>mixed</em> |
+| public static | <strong>getTemplateCSS()</strong> : <em>string</em><br /><em>Get the path to the CSS file that controls the presentation of articles in an arlima list</em> |
+| public | <strong>getTemplateStylesheets()</strong> : <em>array</em> |
+| public | <strong>init()</strong> : <em>void</em> |
+| public | <strong>initAdminActions()</strong> : <em>void</em><br /><em>Actions added in wp-admin</em> |
+| public | <strong>initThemeActions()</strong> : <em>void</em><br /><em>Actions added in the theme</em> |
+| public static | <strong>install()</strong> : <em>void</em><br /><em>Install procedure for this plugin - Adds database tables - Adds version number in db - Adds arlima export feed and flushed wp_rewrite - Adds initial settings</em> |
+| public static | <strong>isScissorsInstalled()</strong> : <em>bool</em><br /><em>Tells whether or not the plugin ScissorsContinued is installed</em> |
+| public | <strong>loadExportFeed()</strong> : <em>mixed</em><br /><em>Will try to export arlima list from currently visited page</em> |
+| public static | <strong>loadRepos()</strong> : <em>Arlima_AbstractRepositoryDB[]</em> |
+| public | <strong>loadSettings()</strong> : <em>array</em><br /><em>Settings of any kind related to this plugin</em> |
+| public static | <strong>loadStreamerColors()</strong> : <em>mixed</em><br /><em>Will output a set of option elements containing streamer background colors.</em> |
+| public | <strong>pageMetaBox()</strong> : <em>void</em> |
+| public | <strong>postMetaBox()</strong> : <em>void</em><br /><em>Content of meta box used to send a wordpress post immediately from post edit page in wp-admin to an arlima list</em> |
+| public static | <strong>publishScheduledList(</strong><em>int</em> <strong>$list_id</strong>, <em>int</em> <strong>$version_id</strong>)</strong> : <em>void</em><br /><em>Publishes a scheduled arlima list</em> |
+| public static | <strong>saveImageAsAttachment(</strong><em>string</em> <strong>$base64_img</strong>, <em>string</em> <strong>$file_name</strong>, <em>string</em> <strong>$connected_post=''</strong>)</strong> : <em>int The attachment ID</em><br /><em>Create a wordpress attachment out of a string with base64 encoded image binary</em> |
+| public static | <strong>saveImageFileAsAttachment(</strong><em>mixed</em> <strong>$img_file</strong>, <em>mixed</em> <strong>$file_name</strong>, <em>mixed</em> <strong>$connected_post</strong>)</strong> : <em>int</em> |
+| public | <strong>savePageMetaBox(</strong><em>mixed</em> <strong>$post_id</strong>)</strong> : <em>void</em> |
+| public | <strong>saveSettings(</strong><em>array</em> <strong>$setting</strong>)</strong> : <em>void</em> |
+| public | <strong>settingsLinkOnPluginPage(</strong><em>array</em> <strong>$links</strong>)</strong> : <em>array</em><br /><em>Add a settings link to given links</em> |
+| public | <strong>setupWidgets()</strong> : <em>void</em><br /><em>Register our widgets and widget filters</em> |
+| public static | <strong>supportsImageEditor()</strong> : <em>bool</em> |
+| public | <strong>templateStylesheetsInListManager(</strong><em>mixed</em> <strong>$files</strong>)</strong> : <em>array</em> |
+| public | <strong>themeInitHook()</strong> : <em>void</em><br /><em>function called on init in the theme</em> |
+| public static | <strong>uninstall()</strong> : <em>void</em><br /><em>Uninstall procedure for this plugin - Removes plugin settings - Removes database tables</em> |
+| public static | <strong>update()</strong> : <em>void</em><br /><em>Update procedure for this plugin. Since wordpress is lacking this feature we should call this function on a regular basis.</em> |
+
+<hr /> 
+### Class: Arlima_WP_Widget
+
+> Widget displaying an article list
+
+| Visibility | Function |
+|:-----------|:---------|
+| public | <strong>__construct(</strong><em>mixed/string</em> <strong>$id=null</strong>, <em>string</em> <strong>$name='Arlima Widget'</strong>)</strong> : <em>void</em> |
+| public | <strong>form(</strong><em>array</em> <strong>$instance</strong>)</strong> : <em>string|void</em> |
+| public | <strong>update(</strong><em>array</em> <strong>$new_instance</strong>, <em>array</em> <strong>$old_instance</strong>)</strong> : <em>array</em> |
+| public | <strong>widget(</strong><em>array</em> <strong>$args</strong>, <em>array</em> <strong>$instance</strong>)</strong> : <em>void</em> |
+
+*This class extends WP_Widget*
 
 <hr /> 
 ### Class: Arlima_WPLoop
