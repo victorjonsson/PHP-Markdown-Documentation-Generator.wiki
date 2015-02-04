@@ -1,7 +1,7 @@
 ## Table of contents
 
-- [Arlima_AbstractListRenderingManager (abstract)](#class-arlima_abstractlistrenderingmanager-)
-- [Arlima_AbstractRepositoryDB (abstract)](#class-arlima_abstractrepositorydb-)
+- [Arlima_AbstractListRenderingManager (abstract)](#class-arlima_abstractlistrenderingmanager---abstract)
+- [Arlima_AbstractRepositoryDB (abstract)](#class-arlima_abstractrepositorydb---abstract)
 - [Arlima_Article](#class-arlima_article)
 - [Arlima_ArticleFormat](#class-arlima_articleformat)
 - [Arlima_CacheManager](#class-arlima_cachemanager)
@@ -23,7 +23,7 @@
 - [Arlima_TemplateObjectCreator](#class-arlima_templateobjectcreator)
 - [Arlima_TemplatePathResolver](#class-arlima_templatepathresolver)
 - [Arlima_Utils](#class-arlima_utils)
-- [Arlima_WP_AbstractAdminPage (abstract)](#class-arlima_wp_abstractadminpage-)
+- [Arlima_WP_AbstractAdminPage (abstract)](#class-arlima_wp_abstractadminpage---abstract)
 - [Arlima_WP_Ajax](#class-arlima_wp_ajax)
 - [Arlima_WP_Cache](#class-arlima_wp_cache)
 - [Arlima_WP_Facade](#class-arlima_wp_facade)
@@ -183,7 +183,7 @@
 |:-----------|:---------|
 | public static | <strong>currentFileArgs()</strong> : <em>\array|bool</em> |
 | public | <strong>getFileArgs(</strong><em>string</em> <strong>$file</strong>)</strong> : <em>array</em> |
-| public | <strong>includeFile(</strong><em>string</em> <strong>$file</strong>, <em>array</em> <strong>$args</strong>, <em>[\Arlima_AbstractListRenderingManager](#class-arlima_abstractlistrenderingmanager-)/null</em> <strong>$renderer=null</strong>, <em>[\Arlima_Article](#class-arlima_article)/null</em> <strong>$article=null</strong>)</strong> : <em>string</em> |
+| public | <strong>includeFile(</strong><em>string</em> <strong>$file</strong>, <em>array</em> <strong>$args</strong>, <em>[\Arlima_AbstractListRenderingManager](#class-arlima_abstractlistrenderingmanager---abstract)/null</em> <strong>$renderer=null</strong>, <em>[\Arlima_Article](#class-arlima_article)/null</em> <strong>$article=null</strong>)</strong> : <em>string</em> |
 | public static | <strong>isCollectingArgs()</strong> : <em>bool</em> |
 | public static | <strong>setCollectedArgs(</strong><em>array</em> <strong>$args</strong>)</strong> : <em>void</em> |
 
@@ -319,7 +319,7 @@
 | public | <strong>update(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>)</strong> : <em>void</em><br /><em>Update a list in the database</em> |
 | public | <strong>updateDatabaseTables(</strong><em>\float</em> <strong>$currently_installed_version</strong>)</strong> : <em>void</em> |
 
-*This class extends [\Arlima_AbstractRepositoryDB](#class-arlima_abstractrepositorydb-)*
+*This class extends [\Arlima_AbstractRepositoryDB](#class-arlima_abstractrepositorydb---abstract)*
 
 <hr /> 
 ### Class: Arlima_ListTemplateRenderer
@@ -333,7 +333,7 @@
 | protected | <strong>generateListHtml(</strong><em>bool</em> <strong>$output=true</strong>)</strong> : <em>string</em><br /><em>Will render all articles in the arlima list using templates. The template to be used is an option in the article list object (Arlima_List). If no template exists in declared template paths we will fall back on default templates (plugins/arlima/template/[name].tmpl)</em> |
 | protected | <strong>getTemplateToUse(</strong><em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>)</strong> : <em>\null|string</em> |
 
-*This class extends [\Arlima_AbstractListRenderingManager](#class-arlima_abstractlistrenderingmanager-)*
+*This class extends [\Arlima_AbstractListRenderingManager](#class-arlima_abstractlistrenderingmanager---abstract)*
 
 <hr /> 
 ### Class: Arlima_ListVersionRepository
@@ -363,7 +363,7 @@
 | public | <strong>updateDatabaseTables(</strong><em>\float</em> <strong>$currently_installed_version</strong>)</strong> : <em>void</em> |
 | public | <strong>versionBelongsToList(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>, <em>int</em> <strong>$version_id</strong>)</strong> : <em>bool</em> |
 
-*This class extends [\Arlima_AbstractRepositoryDB](#class-arlima_abstractrepositorydb-)*
+*This class extends [\Arlima_AbstractRepositoryDB](#class-arlima_abstractrepositorydb---abstract)*
 
 <hr /> 
 ### Class: Arlima_Plugin
@@ -395,12 +395,12 @@
 | Visibility | Function |
 |:-----------|:---------|
 | public | <strong>__construct(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>, <em>bool</em> <strong>$echo=true</strong>)</strong> : <em>void</em> |
-| public static | <strong>defaultPostDisplayCallback(</strong><em>int</em> <strong>$article_counter</strong>, <em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>, <em>\WP_Post/bool</em> <strong>$post</strong>, <em>[\Arlima_AbstractListRenderingManager](#class-arlima_abstractlistrenderingmanager-)</em> <strong>$renderer</strong>, <em>bool</em> <strong>$echo</strong>)</strong> : <em>string</em> |
+| public static | <strong>defaultPostDisplayCallback(</strong><em>int</em> <strong>$article_counter</strong>, <em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>, <em>\WP_Post/bool</em> <strong>$post</strong>, <em>[\Arlima_AbstractListRenderingManager](#class-arlima_abstractlistrenderingmanager---abstract)</em> <strong>$renderer</strong>, <em>bool</em> <strong>$echo</strong>)</strong> : <em>string</em> |
 | protected | <strong>generateArticleHtml(</strong><em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>, <em>int</em> <strong>$index</strong>, <em>\null/stdClass/WP_Post</em> <strong>$post</strong>)</strong> : <em>mixed</em> |
 | public | <strong>generateListHtml(</strong><em>bool</em> <strong>$output=true</strong>)</strong> : <em>string</em> |
 | public | <strong>setDisplayArticleCallback(</strong><em>\Closure</em> <strong>$func</strong>)</strong> : <em>void</em> |
 
-*This class extends [\Arlima_AbstractListRenderingManager](#class-arlima_abstractlistrenderingmanager-)*
+*This class extends [\Arlima_AbstractListRenderingManager](#class-arlima_abstractlistrenderingmanager---abstract)*
 
 <hr /> 
 ### Class: Arlima_TemplateEngine
@@ -620,7 +620,7 @@
 | public | <strong>slug()</strong> : <em>void</em> |
 | public | <strong>styleSheets()</strong> : <em>void</em> |
 
-*This class extends [\Arlima_WP_AbstractAdminPage](#class-arlima_wp_abstractadminpage-)*
+*This class extends [\Arlima_WP_AbstractAdminPage](#class-arlima_wp_abstractadminpage---abstract)*
 
 <hr /> 
 ### Class: Arlima_WP_Page_Main
@@ -641,7 +641,7 @@
 | public | <strong>slug()</strong> : <em>void</em> |
 | public | <strong>styleSheets()</strong> : <em>void</em> |
 
-*This class extends [\Arlima_WP_AbstractAdminPage](#class-arlima_wp_abstractadminpage-)*
+*This class extends [\Arlima_WP_AbstractAdminPage](#class-arlima_wp_abstractadminpage---abstract)*
 
 <hr /> 
 ### Class: Arlima_WP_Page_Settings
@@ -655,7 +655,7 @@
 | public | <strong>slug()</strong> : <em>void</em> |
 | public | <strong>styleSheets()</strong> : <em>void</em> |
 
-*This class extends [\Arlima_WP_AbstractAdminPage](#class-arlima_wp_abstractadminpage-)*
+*This class extends [\Arlima_WP_AbstractAdminPage](#class-arlima_wp_abstractadminpage---abstract)*
 
 <hr /> 
 ### Class: Arlima_WP_Plugin
@@ -688,7 +688,7 @@
 | public static | <strong>install()</strong> : <em>void</em><br /><em>Install procedure for this plugin - Adds database tables - Adds version number in db - Adds arlima export feed and flushed wp_rewrite - Adds initial settings</em> |
 | public static | <strong>isScissorsInstalled()</strong> : <em>bool</em><br /><em>Tells whether or not the plugin ScissorsContinued is installed</em> |
 | public | <strong>loadExportFeed()</strong> : <em>mixed</em><br /><em>Will try to export arlima list from currently visited page</em> |
-| public static | <strong>loadRepos()</strong> : <em>[\Arlima_AbstractRepositoryDB](#class-arlima_abstractrepositorydb-)[]</em> |
+| public static | <strong>loadRepos()</strong> : <em>[\Arlima_AbstractRepositoryDB](#class-arlima_abstractrepositorydb---abstract)[]</em> |
 | public | <strong>loadSettings()</strong> : <em>array</em><br /><em>Settings of any kind related to this plugin</em> |
 | public static | <strong>loadStreamerColors()</strong> : <em>mixed</em><br /><em>Will output a set of option elements containing streamer background colors.</em> |
 | public | <strong>pageMetaBox()</strong> : <em>void</em> |
