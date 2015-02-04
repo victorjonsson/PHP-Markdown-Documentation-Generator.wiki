@@ -56,7 +56,7 @@
 | public | <strong>getSection()</strong> : <em>\bool|int|string</em> |
 | public | <strong>havePosts()</strong> : <em>bool</em><br /><em>Do we have a list? Does the list have articles?</em> |
 | protected | <strong>includeArticleFile(</strong><em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>)</strong> : <em>string</em> |
-| protected | <strong>renderArticle(</strong><em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>, <em>int</em> <strong>$index</strong>)</strong> : <em>\array (index, html_content)</em> |
+| protected | <strong>renderArticle(</strong><em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>, <em>int</em> <strong>$index</strong>)</strong> : <em>array (index, html_content)</em> |
 | public | <strong>renderList(</strong><em>bool</em> <strong>$output=true</strong>)</strong> : <em>string</em> |
 | public | <strong>setLimit(</strong><em>int</em> <strong>$limit</strong>)</strong> : <em>void</em><br /><em>Set to -1 to not limit the number of articles that will be rendered</em> |
 | public | <strong>setList(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>)</strong> : <em>void</em> |
@@ -252,7 +252,7 @@
 | public | <strong>__construct()</strong> : <em>void</em> |
 | public static | <strong>displayImportedList(</strong><em>string</em> <strong>$url</strong>, <em>string</em> <strong>$name</strong>)</strong> : <em>void</em><br /><em>Helper function that displays info and remove button for an imported list</em> |
 | public | <strong>getImportedLists()</strong> : <em>array</em> |
-| public | <strong>importList(</strong><em>string</em> <strong>$url</strong>, <em>bool</em> <strong>$refresh=true</strong>)</strong> : <em>\array containing 'title' and 'url'</em><br /><em>This function is used to register an external list as an imported list, if you only want to fetch content from an external list use Arlima_ImportManager::loadList()</em> |
+| public | <strong>importList(</strong><em>string</em> <strong>$url</strong>, <em>bool</em> <strong>$refresh=true</strong>)</strong> : <em>array containing 'title' and 'url'</em><br /><em>This function is used to register an external list as an imported list, if you only want to fetch content from an external list use Arlima_ImportManager::loadList()</em> |
 | public | <strong>loadList(</strong><em>string</em> <strong>$url</strong>)</strong> : <em>[\Arlima_List](#class-arlima_list)</em><br /><em>Load a Arlima list or RSS feed from a remote website and convert to Arlima list object</em> |
 | public | <strong>serverResponseToArlimaList(</strong><em>mixed</em> <strong>$response</strong>, <em>string</em> <strong>$url</strong>)</strong> : <em>[\Arlima_List](#class-arlima_list)</em> |
 
@@ -655,7 +655,7 @@
 | Visibility | Function |
 |:-----------|:---------|
 | public | <strong>__construct(</strong><em>int</em> <strong>$id</strong>, <em>[\Arlima_WP_Plugin](#class-arlima_wp_plugin)/int</em> <strong>$plugin_or_img_quality=100</strong>)</strong> : <em>void</em> |
-| public | <strong>getVersionFile(</strong><em>int</em> <strong>$max_width</strong>)</strong> : <em>\array With relative file path and timestamp when first image version was created</em> |
+| public | <strong>getVersionFile(</strong><em>int</em> <strong>$max_width</strong>)</strong> : <em>array With relative file path and timestamp when first image version was created</em> |
 | public | <strong>getVersionURL(</strong><em>int</em> <strong>$max_width</strong>)</strong> : <em>string</em><br /><em>Generates a new version</em> |
 | public | <strong>getVersions(</strong><em>\array/null</em> <strong>$meta=null</strong>, <em>bool</em> <strong>$as_url=false</strong>)</strong> : <em>array</em><br /><em>Get paths to all generated arlima version</em> |
 | public static | <strong>registerFilters()</strong> : <em>void</em><br /><em>Removes all generated versions when attachments gets deleted</em> |
@@ -749,7 +749,7 @@
 | public | <strong>pageMetaBox()</strong> : <em>void</em> |
 | public | <strong>postMetaBox()</strong> : <em>void</em><br /><em>Content of meta box used to send a wordpress post immediately from post edit page in wp-admin to an arlima list</em> |
 | public static | <strong>publishScheduledList(</strong><em>int</em> <strong>$list_id</strong>, <em>int</em> <strong>$version_id</strong>)</strong> : <em>void</em><br /><em>Publishes a scheduled arlima list</em> |
-| public static | <strong>saveImageAsAttachment(</strong><em>string</em> <strong>$base64_img</strong>, <em>string</em> <strong>$file_name</strong>, <em>string</em> <strong>$connected_post=''</strong>)</strong> : <em>\int The attachment ID</em><br /><em>Create a wordpress attachment out of a string with base64 encoded image binary</em> |
+| public static | <strong>saveImageAsAttachment(</strong><em>string</em> <strong>$base64_img</strong>, <em>string</em> <strong>$file_name</strong>, <em>string</em> <strong>$connected_post=''</strong>)</strong> : <em>int The attachment ID</em><br /><em>Create a wordpress attachment out of a string with base64 encoded image binary</em> |
 | public static | <strong>saveImageFileAsAttachment(</strong><em>mixed</em> <strong>$img_file</strong>, <em>mixed</em> <strong>$file_name</strong>, <em>mixed</em> <strong>$connected_post</strong>)</strong> : <em>int</em> |
 | public | <strong>savePageMetaBox(</strong><em>mixed</em> <strong>$post_id</strong>)</strong> : <em>void</em> |
 | public | <strong>saveSettings(</strong><em>array</em> <strong>$setting</strong>)</strong> : <em>void</em> |
