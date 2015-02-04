@@ -6,6 +6,7 @@
 - [Arlima_ArticleFormat](#class-arlima_articleformat)
 - [Arlima_CacheManager](#class-arlima_cachemanager)
 - [Arlima_CMSFacade](#class-arlima_cmsfacade)
+- [Arlima_CMSInterface (interface)](#interface-arlima_cmsinterface)
 - [Arlima_CMSLoop](#class-arlima_cmsloop)
 - [Arlima_ExportManager](#class-arlima_exportmanager)
 - [Arlima_FileInclude](#class-arlima_fileinclude)
@@ -70,7 +71,7 @@
 | public | <strong>__construct(</strong><em>mixed</em> <strong>$sys=null</strong>, <em>mixed</em> <strong>$cache=null</strong>)</strong> : <em>void</em> |
 | public | <strong>abstract createDatabaseTables()</strong> : <em>void</em> |
 | protected | <strong>dbTable(</strong><em>string</em> <strong>$type=''</strong>)</strong> : <em>string</em> |
-| public | <strong>getCMSFacade()</strong> : <em>\Arlima_CMSInterface</em> |
+| public | <strong>getCMSFacade()</strong> : <em>[\Arlima_CMSInterface](#interface-arlima_cmsinterface)</em> |
 | public | <strong>abstract getDatabaseTables()</strong> : <em>array</em> |
 | protected | <strong>removePrefix(</strong><em>array</em> <strong>$array=array()</strong>, <em>string</em> <strong>$prefix</strong>, <em>bool</em> <strong>$preserve_std_objects=false</strong>)</strong> : <em>array</em><br /><em>Remove prefix from array keys, will also turn stdClass objects to arrays unless $preserve_std_objects is set to true</em> |
 | public | <strong>setCacheManager(</strong><em>[\Arlima_CacheManager](#class-arlima_cachemanager)</em> <strong>$cache_instance</strong>)</strong> : <em>void</em> |
@@ -140,7 +141,61 @@
 
 | Visibility | Function |
 |:-----------|:---------|
-| public static | <strong>load(</strong><em>mixed</em> <strong>$in=null</strong>, <em>bool</em> <strong>$class=false</strong>)</strong> : <em>\Arlima_CMSInterface</em><br /><em>Load facade in front of underlying system</em> |
+| public static | <strong>load(</strong><em>mixed</em> <strong>$in=null</strong>, <em>bool</em> <strong>$class=false</strong>)</strong> : <em>[\Arlima_CMSInterface](#interface-arlima_cmsinterface)</em><br /><em>Load facade in front of underlying system</em> |
+
+<hr /> 
+### Interface: Arlima_CMSInterface
+
+> Facade in front of underlying system (WordPress)
+
+| Visibility | Function |
+|:-----------|:---------|
+| public | <strong>abstract applyFilters()</strong> : <em>void</em> |
+| public | <strong>abstract currentVisitorCanEdit()</strong> : <em>void</em> |
+| public | <strong>abstract dbDelta(</strong><em>mixed</em> <strong>$sql</strong>)</strong> : <em>void</em> |
+| public | <strong>abstract dbEscape(</strong><em>mixed</em> <strong>$input</strong>)</strong> : <em>string</em> |
+| public | <strong>abstract doAction()</strong> : <em>void</em> |
+| public | <strong>abstract flushCaches()</strong> : <em>mixed</em><br /><em>Flush all caches affecting arlima</em> |
+| public | <strong>abstract generateImageVersion(</strong><em>mixed</em> <strong>$url</strong>, <em>mixed</em> <strong>$dimension</strong>, <em>mixed</em> <strong>$img_id</strong>)</strong> : <em>void</em> |
+| public | <strong>abstract getArlimaArticleImageFromPost(</strong><em>mixed</em> <strong>$id</strong>)</strong> : <em>mixed</em> |
+| public | <strong>abstract getBaseURL()</strong> : <em>mixed</em> |
+| public | <strong>abstract getContentOfPostInGlobalScope()</strong> : <em>mixed</em> |
+| public | <strong>abstract getDBPrefix()</strong> : <em>mixed</em> |
+| public | <strong>abstract getDefaultListAttributes()</strong> : <em>mixed</em> |
+| public | <strong>abstract getExcerpt(</strong><em>mixed</em> <strong>$post_id</strong>, <em>mixed</em> <strong>$excerpt_length=35</strong>, <em>string</em> <strong>$allowed_tags=''</strong>)</strong> : <em>mixed</em> |
+| public | <strong>abstract getFileURL(</strong><em>mixed</em> <strong>$file</strong>)</strong> : <em>mixed</em> |
+| public | <strong>abstract getImageData(</strong><em>mixed</em> <strong>$img_id</strong>)</strong> : <em>mixed</em> |
+| public | <strong>abstract getImageURL(</strong><em>mixed</em> <strong>$img_id</strong>)</strong> : <em>mixed</em> |
+| public | <strong>abstract getImportedLists()</strong> : <em>mixed</em> |
+| public | <strong>abstract getPageEditURL(</strong><em>mixed</em> <strong>$page_id</strong>)</strong> : <em>mixed</em> |
+| public | <strong>abstract getPageIdBySlug(</strong><em>mixed</em> <strong>$slug</strong>)</strong> : <em>mixed</em> |
+| public | <strong>abstract getPostIDInLoop()</strong> : <em>mixed</em><br /><em>Get ID of the current post in</em> |
+| public | <strong>abstract getPostInGlobalScope()</strong> : <em>mixed</em> |
+| public | <strong>abstract getPostTimeStamp(</strong><em>mixed</em> <strong>$p</strong>)</strong> : <em>mixed</em> |
+| public | <strong>abstract getPostURL(</strong><em>mixed</em> <strong>$post_id</strong>)</strong> : <em>mixed</em> |
+| public | <strong>abstract getQueriedPageId()</strong> : <em>mixed</em> |
+| public | <strong>abstract getRelationData(</strong><em>mixed</em> <strong>$post_id</strong>)</strong> : <em>mixed</em> |
+| public | <strong>abstract havePostsInLoop()</strong> : <em>mixed</em> |
+| public | <strong>abstract humanTimeDiff(</strong><em>mixed</em> <strong>$time</strong>)</strong> : <em>void</em> |
+| public | <strong>abstract initLocalization()</strong> : <em>void</em> |
+| public | <strong>abstract isPreloaded(</strong><em>mixed</em> <strong>$id</strong>)</strong> : <em>bool</em> |
+| public | <strong>abstract loadExternalURL(</strong><em>mixed</em> <strong>$url</strong>)</strong> : <em>mixed</em> |
+| public | <strong>abstract loadRelatedPages(</strong><em>mixed</em> <strong>$list</strong>)</strong> : <em>mixed</em> |
+| public | <strong>abstract loadRelatedWidgets(</strong><em>mixed</em> <strong>$list</strong>)</strong> : <em>mixed</em> |
+| public | <strong>abstract postToArlimaArticle(</strong><em>\int/object</em> <strong>$post</strong>, <em>\null/string</em> <strong>$text=null</strong>)</strong> : <em>array</em> |
+| public | <strong>abstract preLoadPosts(</strong><em>mixed</em> <strong>$post_ids</strong>)</strong> : <em>void</em> |
+| public | <strong>abstract prepare(</strong><em>mixed</em> <strong>$sql</strong>, <em>mixed</em> <strong>$params</strong>)</strong> : <em>void</em> |
+| public | <strong>abstract prepareForPostLoop(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>)</strong> : <em>mixed</em><br /><em>Do the preparations necessary before iterating over a set of posts. This function should be called when Arlima imitates an iteration over posts that the underlying system normally does.</em> |
+| public | <strong>abstract relate(</strong><em>mixed</em> <strong>$list</strong>, <em>mixed</em> <strong>$post_id</strong>, <em>mixed</em> <strong>$attr</strong>)</strong> : <em>void</em> |
+| public | <strong>abstract removeAllRelations(</strong><em>mixed</em> <strong>$list</strong>)</strong> : <em>void</em> |
+| public | <strong>abstract removeImportedList(</strong><em>mixed</em> <strong>$url</strong>)</strong> : <em>void</em> |
+| public | <strong>abstract removeRelation(</strong><em>mixed</em> <strong>$post_id</strong>)</strong> : <em>void</em> |
+| public | <strong>abstract resetAfterPostLoop()</strong> : <em>void</em><br /><em>Function that should be called after messing with the internal globals used by the system</em> |
+| public | <strong>abstract runSQLQuery(</strong><em>string</em> <strong>$sql</strong>)</strong> : <em>mixed</em><br /><em>Calls a method on DB and throws Exception if db error occurs</em> |
+| public | <strong>abstract sanitizeText(</strong><em>string</em> <strong>$txt</strong>, <em>string/mixed</em> <strong>$allowed=''</strong>)</strong> : <em>string</em><br /><em>Sanitize text from CMS specific tags/code</em> |
+| public | <strong>abstract saveImportedLists(</strong><em>mixed</em> <strong>$lists</strong>)</strong> : <em>void</em> |
+| public | <strong>abstract scheduleEvent(</strong><em>mixed</em> <strong>$schedule_time</strong>, <em>mixed</em> <strong>$event</strong>, <em>mixed</em> <strong>$args</strong>)</strong> : <em>void</em> |
+| public | <strong>abstract setPostInGlobalScope(</strong><em>mixed</em> <strong>$id</strong>)</strong> : <em>mixed</em> |
 
 <hr /> 
 ### Class: Arlima_CMSLoop
