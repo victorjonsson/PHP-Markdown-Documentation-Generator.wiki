@@ -265,7 +265,7 @@
 |:-----------|:---------|
 | public | <strong>__construct(</strong><em>bool</em> <strong>$exists=false</strong>, <em>int</em> <strong>$id</strong>, <em>bool</em> <strong>$is_imported=false</strong>)</strong> : <em>void</em> |
 | public | <strong>addOptions(</strong><em>array</em> <strong>$new_options</strong>)</strong> : <em>array</em><br /><em>Merge in new options</em> |
-| public static | <strong>builder()</strong> : <em>[\Arlima_List](#class-arlima_list)Builder</em> |
+| public static | <strong>builder()</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em> |
 | public | <strong>containsPost(</strong><em>int</em> <strong>$post_id</strong>)</strong> : <em>bool</em><br /><em>Tells whether or not this list contains one or more articles connected to the post with given id</em> |
 | public | <strong>exists()</strong> : <em>bool</em><br /><em>Tells whether or not this arlima list exists in the database</em> |
 | public | <strong>getArticles()</strong> : <em>[\Arlima_Article](#class-arlima_article)[]</em> |
@@ -320,14 +320,14 @@
 | protected | <strong>assembleExternalList()</strong> : <em>[\Arlima_List](#class-arlima_list)</em> |
 | protected | <strong>assembleList()</strong> : <em>[\Arlima_List](#class-arlima_list)</em> |
 | public | <strong>build()</strong> : <em>[\Arlima_List](#class-arlima_list)</em><br /><em>This function will always return a List object even if it might not exists, thus you should call $list->exists() on returned list to verify that the list actually do exist</em> |
-| public | <strong>fromPage(</strong><em>mixed</em> <strong>$page_id</strong>)</strong> : <em>[\Arlima_List](#class-arlima_list)Builder</em> |
-| public | <strong>id(</strong><em>mixed</em> <strong>$in</strong>)</strong> : <em>[\Arlima_List](#class-arlima_list)Builder</em> |
-| public | <strong>import(</strong><em>string</em> <strong>$in</strong>)</strong> : <em>[\Arlima_List](#class-arlima_list)Builder</em><br /><em>URL of external RSS-feed or Arlima list JSON</em> |
-| public | <strong>includeFutureArticles()</strong> : <em>[\Arlima_List](#class-arlima_list)Builder</em> |
-| public | <strong>loadPreview()</strong> : <em>[\Arlima_List](#class-arlima_list)Builder</em> |
-| public | <strong>saveImportedList()</strong> : <em>[\Arlima_List](#class-arlima_list)Builder</em> |
-| public | <strong>slug(</strong><em>mixed</em> <strong>$in</strong>)</strong> : <em>[\Arlima_List](#class-arlima_list)Builder</em> |
-| public | <strong>version(</strong><em>mixed</em> <strong>$in</strong>)</strong> : <em>[\Arlima_List](#class-arlima_list)Builder</em> |
+| public | <strong>fromPage(</strong><em>mixed</em> <strong>$page_id</strong>)</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em> |
+| public | <strong>id(</strong><em>mixed</em> <strong>$in</strong>)</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em> |
+| public | <strong>import(</strong><em>string</em> <strong>$in</strong>)</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em><br /><em>URL of external RSS-feed or Arlima list JSON</em> |
+| public | <strong>includeFutureArticles()</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em> |
+| public | <strong>loadPreview()</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em> |
+| public | <strong>saveImportedList()</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em> |
+| public | <strong>slug(</strong><em>mixed</em> <strong>$in</strong>)</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em> |
+| public | <strong>version(</strong><em>mixed</em> <strong>$in</strong>)</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em> |
 
 <hr /> 
 ### Class: Arlima_ListFactory
