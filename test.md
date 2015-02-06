@@ -50,7 +50,7 @@
 | protected | <strong>abstract generateArticleHtml(</strong><em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>, <em>int</em> <strong>$index</strong>, <em>object</em> <strong>$post</strong>)</strong> : <em>mixed</em> |
 | protected | <strong>abstract generateListHtml(</strong><em>bool</em> <strong>$output=true</strong>)</strong> : <em>string</em><br /><em>Render the list of articles</em> |
 | public | <strong>getArticlesToRender()</strong> : <em>[\Arlima_Article](#class-arlima_article)[]</em> |
-| public static | <strong>getCurrentSectionDivider()</strong> : <em>bool/array</em> |
+| public static | <strong>getCurrentSectionDivider()</strong> : <em>bool/[\Arlima_Article](#class-arlima_article)</em> |
 | protected | <strong>getFutureArticleContent(</strong><em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>, <em>mixed</em> <strong>$index</strong>, <em>mixed</em> <strong>$post</strong>)</strong> : <em>mixed</em> |
 | public | <strong>getLimit()</strong> : <em>int</em> |
 | public | <strong>getList()</strong> : <em>[\Arlima_List](#class-arlima_list)</em> |
@@ -98,14 +98,15 @@
 | public | <strong>getImageSize()</strong> : <em>mixed</em> |
 | public | <strong>getImageURL()</strong> : <em>mixed</em> |
 | public | <strong>getParentIndex()</strong> : <em>int</em><br /><em>Will return -1 if the article does'nt have a parent article (see ischild())</em> |
-| public | <strong>getPostID()</strong> : <em>int</em><br /><em>Get id of possibly connected post</em> |
+| public | <strong>getPostId()</strong> : <em>int</em><br /><em>Get id of possibly connected post</em> |
 | public | <strong>getPublishTime()</strong> : <em>int</em><br /><em>Get an unix timestamp (in seconds) of when the article is considered to be published</em> |
 | public | <strong>getSize()</strong> : <em>int</em><br /><em>Get "size" of the article. This is normally used as font-size of the article title when the article gets rendered</em> |
-| public | <strong>getTitle(</strong><em>string</em> <strong>$linebreak_replace=`' '`</strong>)</strong> : <em>string</em><br /><em>Get title of the article. Set parameter $linebreak_replace to a br-tag if you want to convert a double-underscore to a linebreak</em> |
+| public | <strong>getTitle(</strong><em>string</em> <strong>$linebreak_replace=`' '`</strong>, <em>bool</em> <strong>$entity_encode=true</strong>)</strong> : <em>string</em><br /><em>Get title of the article. Set parameter $linebreak_replace to a br-tag if you want to convert a double-underscore to a linebreak</em> |
 | public | <strong>getURL()</strong> : <em>string</em><br /><em>Get the URL of the article which is either the URL of the post connected to the article or the value of the option "overridingURL". This function will return an empty string if the article does'nt have a URL</em> |
 | public | <strong>hasChildren()</strong> : <em>bool</em><br /><em>Tells whether or not the article is a parent of other articles (see getChildArticles())</em> |
 | public | <strong>hasImage()</strong> : <em>bool</em> |
 | public | <strong>hasPost()</strong> : <em>bool</em> |
+| public | <strong>hasStreamer()</strong> : <em>bool</em> |
 | public | <strong>isChild()</strong> : <em>bool</em> |
 | public | <strong>isEmpty()</strong> : <em>bool</em><br /><em>The article is considered "empty" if it's missing title, content and image</em> |
 | protected | <strong>isInScheduledInterval(</strong><em>string</em> <strong>$schedule_interval</strong>)</strong> : <em>bool</em><br /><em>Will try to parse a schedule-interval-formatted string and determine if we're currently in the time interval</em> |
@@ -195,7 +196,7 @@
 | public | <strong>abstract loadExternalURL(</strong><em>mixed</em> <strong>$url</strong>)</strong> : <em>mixed</em> |
 | public | <strong>abstract loadRelatedPages(</strong><em>mixed</em> <strong>$list</strong>)</strong> : <em>mixed</em> |
 | public | <strong>abstract loadRelatedWidgets(</strong><em>mixed</em> <strong>$list</strong>)</strong> : <em>mixed</em> |
-| public | <strong>abstract postToArlimaArticle(</strong><em>int/object</em> <strong>$post</strong>, <em>mixed/null/string</em> <strong>$text=null</strong>)</strong> : <em>array</em> |
+| public | <strong>abstract postToArlimaArticle(</strong><em>int/object</em> <strong>$post</strong>, <em>mixed/null/string</em> <strong>$text=null</strong>)</strong> : <em>[\Arlima_Article](#class-arlima_article)</em> |
 | public | <strong>abstract preLoadPosts(</strong><em>mixed</em> <strong>$post_ids</strong>)</strong> : <em>void</em> |
 | public | <strong>abstract prepare(</strong><em>mixed</em> <strong>$sql</strong>, <em>mixed</em> <strong>$params</strong>)</strong> : <em>void</em> |
 | public | <strong>abstract prepareForPostLoop(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>)</strong> : <em>mixed</em><br /><em>Do the preparations necessary before iterating over a set of posts. This function should be called when Arlima imitates an iteration over posts that the underlying system normally does.</em> |
@@ -325,22 +326,22 @@
 <hr /> 
 ### Class: Arlima_ListBuilder
 
-> Class that can put together list objects following a set of instructions
+> Class that can put together list objects following a set of instructions. See https://github.com/victorjonsson/Arlima/wiki/Server-side,-in-depth
 
 | Visibility | Function |
 |:-----------|:---------|
-| public | <strong>__construct(</strong><em>mixed/null</em> <strong>$list_repo=null</strong>, <em>mixed/null</em> <strong>$version_repo=null</strong>)</strong> : <em>void</em> |
+| public | <strong>__construct(</strong><em>mixed/null/[\Arlima_ListRepository](#class-arlima_listrepository)</em> <strong>$list_repo=null</strong>, <em>mixed/null/[\Arlima_ListVersionRepository](#class-arlima_listversionrepository)</em> <strong>$version_repo=null</strong>)</strong> : <em>void</em> |
 | protected | <strong>assembleExternalList()</strong> : <em>[\Arlima_List](#class-arlima_list)</em> |
 | protected | <strong>assembleList()</strong> : <em>[\Arlima_List](#class-arlima_list)</em> |
 | public | <strong>build()</strong> : <em>[\Arlima_List](#class-arlima_list)</em><br /><em>This function will always return a List object even if it might not exists, thus you should call $list->exists() on returned list to verify that the list actually do exist</em> |
-| public | <strong>fromPage(</strong><em>mixed</em> <strong>$page_id</strong>)</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em> |
-| public | <strong>id(</strong><em>mixed</em> <strong>$in</strong>)</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em> |
-| public | <strong>import(</strong><em>string</em> <strong>$in</strong>)</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em><br /><em>URL of external RSS-feed or Arlima list JSON</em> |
-| public | <strong>includeFutureArticles()</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em> |
-| public | <strong>loadPreview()</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em> |
-| public | <strong>saveImportedList()</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em> |
-| public | <strong>slug(</strong><em>mixed</em> <strong>$in</strong>)</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em> |
-| public | <strong>version(</strong><em>mixed</em> <strong>$in</strong>)</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em> |
+| public | <strong>fromPage(</strong><em>int</em> <strong>$page_id</strong>)</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em> |
+| public | <strong>id(</strong><em>int</em> <strong>$in</strong>)</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em> |
+| public | <strong>import(</strong><em>string/bool</em> <strong>$in</strong>)</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em><br /><em>URL of external RSS-feed or Arlima list export (set to false to not import anything)</em> |
+| public | <strong>includeFutureArticles(</strong><em>bool</em> <strong>$toggle=true</strong>)</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em> |
+| public | <strong>loadPreview(</strong><em>bool</em> <strong>$toggle=true</strong>)</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em> |
+| public | <strong>saveImportedList(</strong><em>bool</em> <strong>$toggle=true</strong>)</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em> |
+| public | <strong>slug(</strong><em>string</em> <strong>$in</strong>)</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em> |
+| public | <strong>version(</strong><em>int/bool</em> <strong>$in</strong>)</strong> : <em>[\Arlima_ListBuilder](#class-arlima_listbuilder)</em><br /><em>Omit calling this function or set $in to false to load the latest published version of the list</em> |
 
 <hr /> 
 ### Class: Arlima_ListFactory
@@ -552,7 +553,7 @@
 <hr /> 
 ### Class: Arlima_WP_AbstractAdminPage (abstract)
 
-> Base class extended by classes representing admin pages in wordpress.  Using this class reduces the amount of code that needs to be written when wanting to have several admin pages in a plugin. It also reduces code duplication that appears when having several admin pages in one plugin.
+> Base class extended by classes representing admin pages in wordpress.  Using this class reduces the amount of code that needs to be written when wanting to have several admin pages in a plugin. It also reduces code duplication that often appears when having several admin pages in one plugin.
 
 | Visibility | Function |
 |:-----------|:---------|
@@ -657,7 +658,7 @@
 | public | <strong>loadExternalURL(</strong><em>mixed</em> <strong>$url</strong>)</strong> : <em>mixed</em> |
 | public | <strong>loadRelatedPages(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>)</strong> : <em>\stdClass[]</em> |
 | public | <strong>loadRelatedWidgets(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>)</strong> : <em>array</em><br /><em>Returns an array with info about widgets that's related to the list</em> |
-| public | <strong>postToArlimaArticle(</strong><em>int/object</em> <strong>$post</strong>, <em>array</em> <strong>$override=array()</strong>)</strong> : <em>array</em> |
+| public | <strong>postToArlimaArticle(</strong><em>int/object</em> <strong>$post</strong>, <em>array</em> <strong>$override=array()</strong>)</strong> : <em>[\Arlima_Article](#class-arlima_article)</em> |
 | public | <strong>preLoadPosts(</strong><em>mixed</em> <strong>$post_ids</strong>)</strong> : <em>void</em> |
 | public | <strong>prepare(</strong><em>mixed</em> <strong>$sql</strong>, <em>mixed</em> <strong>$params</strong>)</strong> : <em>void</em> |
 | public | <strong>prepareForPostLoop(</strong><em>mixed</em> <strong>$list</strong>)</strong> : <em>void</em> |
