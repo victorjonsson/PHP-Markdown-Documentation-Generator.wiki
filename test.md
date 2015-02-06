@@ -4,6 +4,7 @@
 - [Arlima_AbstractRepositoryDB (abstract)](#class-arlima_abstractrepositorydb-abstract)
 - [Arlima_Article](#class-arlima_article)
 - [Arlima_ArticleFormat](#class-arlima_articleformat)
+- [Arlima_CacheInterface (interface)](#interface-arlima_cacheinterface)
 - [Arlima_CacheManager](#class-arlima_cachemanager)
 - [Arlima_CMSFacade](#class-arlima_cmsfacade)
 - [Arlima_CMSInterface (interface)](#interface-arlima_cmsinterface)
@@ -21,6 +22,7 @@
 - [Arlima_PostSearchModifier](#class-arlima_postsearchmodifier)
 - [Arlima_SimpleListRenderer](#class-arlima_simplelistrenderer)
 - [Arlima_TemplateEngine](#class-arlima_templateengine)
+- [Arlima_TemplateEngineInterface (interface)](#interface-arlima_templateengineinterface)
 - [Arlima_TemplateObjectCreator](#class-arlima_templateobjectcreator)
 - [Arlima_TemplatePathResolver](#class-arlima_templatepathresolver)
 - [Arlima_Utils](#class-arlima_utils)
@@ -43,17 +45,17 @@
 
 | Visibility | Function |
 |:-----------|:---------|
-| public | <strong>__construct(</strong><em>[\Arlima_List](#class-arlima_list)/stdClass</em> <strong>$list</strong>)</strong> : <em>void</em><br /><em>Class constructor</em> |
-| protected | <strong>extractSectionArticles(</strong><em>[\Arlima_Article](#class-arlima_article)[]</em> <strong>$articles</strong>, <em>\string/int</em> <strong>$section</strong>)</strong> : <em>array</em><br /><em>Extract articles that's located in the section that's meant to be rendered</em> |
+| public | <strong>__construct(</strong><em>[\Arlima_List](#class-arlima_list)/\stdClass</em> <strong>$list</strong>)</strong> : <em>void</em><br /><em>Class constructor</em> |
+| protected | <strong>extractSectionArticles(</strong><em>[\Arlima_Article](#class-arlima_article)[]</em> <strong>$articles</strong>, <em>string/int</em> <strong>$section</strong>)</strong> : <em>array</em><br /><em>Extract articles that's located in the section that's meant to be rendered</em> |
 | protected | <strong>abstract generateArticleHtml(</strong><em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>, <em>int</em> <strong>$index</strong>, <em>object</em> <strong>$post</strong>)</strong> : <em>mixed</em> |
 | protected | <strong>abstract generateListHtml(</strong><em>bool</em> <strong>$output=true</strong>)</strong> : <em>string</em><br /><em>Render the list of articles</em> |
 | public | <strong>getArticlesToRender()</strong> : <em>[\Arlima_Article](#class-arlima_article)[]</em> |
-| public static | <strong>getCurrentSectionDivider()</strong> : <em>\bool|array</em> |
+| public static | <strong>getCurrentSectionDivider()</strong> : <em>bool/array</em> |
 | protected | <strong>getFutureArticleContent(</strong><em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>, <em>mixed</em> <strong>$index</strong>, <em>mixed</em> <strong>$post</strong>)</strong> : <em>mixed</em> |
 | public | <strong>getLimit()</strong> : <em>int</em> |
 | public | <strong>getList()</strong> : <em>[\Arlima_List](#class-arlima_list)</em> |
 | public | <strong>getOffset()</strong> : <em>int</em> |
-| public | <strong>getSection()</strong> : <em>\bool|int|string</em> |
+| public | <strong>getSection()</strong> : <em>bool/int/string</em> |
 | public | <strong>havePosts()</strong> : <em>bool</em><br /><em>Do we have a list? Does the list have articles?</em> |
 | protected | <strong>includeArticleFile(</strong><em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>)</strong> : <em>string</em> |
 | protected | <strong>renderArticle(</strong><em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>, <em>int</em> <strong>$index</strong>)</strong> : <em>array (index, html_content)</em> |
@@ -61,7 +63,7 @@
 | public | <strong>setLimit(</strong><em>int</em> <strong>$limit</strong>)</strong> : <em>void</em><br /><em>Set to -1 to not limit the number of articles that will be rendered</em> |
 | public | <strong>setList(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>)</strong> : <em>void</em> |
 | public | <strong>setOffset(</strong><em>int</em> <strong>$offset</strong>)</strong> : <em>void</em> |
-| public | <strong>setSection(</strong><em>\int/bool/string</em> <strong>$section</strong>)</strong> : <em>void</em><br /><em>- Set to false if you want to render entire list (default) - Set to a string if you want to render the section with given name - Set to a number if you want to render the section at given index - Set to eg. >=2 if you want to render all articles, starting from the second section</em> |
+| public | <strong>setSection(</strong><em>int/bool/string</em> <strong>$section</strong>)</strong> : <em>void</em><br /><em>- Set to false if you want to render entire list (default) - Set to a string if you want to render the section with given name - Set to a number if you want to render the section at given index - Set to eg. >=2 if you want to render all articles, starting from the second section</em> |
 | protected | <strong>setup(</strong><em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>)</strong> : <em>mixed</em> |
 
 <hr /> 
@@ -70,7 +72,7 @@
 |:-----------|:---------|
 | public | <strong>__construct(</strong><em>mixed</em> <strong>$sys=null</strong>, <em>mixed</em> <strong>$cache=null</strong>)</strong> : <em>void</em> |
 | public | <strong>abstract createDatabaseTables()</strong> : <em>void</em> |
-| protected | <strong>dbTable(</strong><em>string</em> <strong>$type=''</strong>)</strong> : <em>string</em> |
+| protected | <strong>dbTable(</strong><em>string</em> <strong>$type=`''`</strong>)</strong> : <em>string</em> |
 | public | <strong>getCMSFacade()</strong> : <em>[\Arlima_CMSInterface](#interface-arlima_cmsinterface)</em> |
 | public | <strong>abstract getDatabaseTables()</strong> : <em>array</em> |
 | protected | <strong>removePrefix(</strong><em>array</em> <strong>$array=array()</strong>, <em>string</em> <strong>$prefix</strong>, <em>bool</em> <strong>$preserve_std_objects=false</strong>)</strong> : <em>array</em><br /><em>Remove prefix from array keys, will also turn stdClass objects to arrays unless $preserve_std_objects is set to true</em> |
@@ -92,14 +94,14 @@
 | public | <strong>getCreationTime()</strong> : <em>int</em><br /><em>Get an unix timestamp (in seconds) of when the article was created</em> |
 | public | <strong>getId()</strong> : <em>int</em> |
 | public | <strong>getImageAlignment()</strong> : <em>mixed</em> |
-| public | <strong>getImageId()</strong> : <em>\int|string</em><br /><em>Get id of possibly connected image. Will return empty string if no images is attached to the article</em> |
+| public | <strong>getImageId()</strong> : <em>int/string</em><br /><em>Get id of possibly connected image. Will return empty string if no images is attached to the article</em> |
 | public | <strong>getImageSize()</strong> : <em>mixed</em> |
 | public | <strong>getImageURL()</strong> : <em>mixed</em> |
 | public | <strong>getParentIndex()</strong> : <em>int</em><br /><em>Will return -1 if the article does'nt have a parent article (see ischild())</em> |
 | public | <strong>getPostID()</strong> : <em>int</em><br /><em>Get id of possibly connected post</em> |
 | public | <strong>getPublishTime()</strong> : <em>int</em><br /><em>Get an unix timestamp (in seconds) of when the article is considered to be published</em> |
 | public | <strong>getSize()</strong> : <em>int</em><br /><em>Get "size" of the article. This is normally used as font-size of the article title when the article gets rendered</em> |
-| public | <strong>getTitle(</strong><em>string</em> <strong>$linebreak_replace=' '</strong>)</strong> : <em>string</em><br /><em>Get title of the article. Set parameter $linebreak_replace to a br-tag if you want to convert a double-underscore to a linebreak</em> |
+| public | <strong>getTitle(</strong><em>string</em> <strong>$linebreak_replace=`' '`</strong>)</strong> : <em>string</em><br /><em>Get title of the article. Set parameter $linebreak_replace to a br-tag if you want to convert a double-underscore to a linebreak</em> |
 | public | <strong>getURL()</strong> : <em>string</em><br /><em>Get the URL of the article which is either the URL of the post connected to the article or the value of the option "overridingURL". This function will return an empty string if the article does'nt have a URL</em> |
 | public | <strong>hasChildren()</strong> : <em>bool</em><br /><em>Tells whether or not the article is a parent of other articles (see getChildArticles())</em> |
 | public | <strong>hasImage()</strong> : <em>bool</em> |
@@ -112,7 +114,7 @@
 | public | <strong>opt(</strong><em>string</em> <strong>$opt</strong>, <em>bool/mixed</em> <strong>$default=false</strong>)</strong> : <em>string</em><br /><em>Get an article option, will return the value of $default if the option does'nt exist</em> |
 | public | <strong>toArray()</strong> : <em>array</em><br /><em>Get all data of the article as an array</em> |
 
-*This class implements ArrayAccess, Countable*
+*This class implements \ArrayAccess, \Countable*
 
 <hr /> 
 ### Class: Arlima_ArticleFormat
@@ -121,9 +123,20 @@
 
 | Visibility | Function |
 |:-----------|:---------|
-| public static | <strong>add(</strong><em>string</em> <strong>$class</strong>, <em>string</em> <strong>$label</strong>, <em>array</em> <strong>$templates=array()</strong>, <em>string</em> <strong>$ui_color=''</strong>)</strong> : <em>void</em> |
+| public static | <strong>add(</strong><em>string</em> <strong>$class</strong>, <em>string</em> <strong>$label</strong>, <em>array</em> <strong>$templates=array()</strong>, <em>string</em> <strong>$ui_color=`''`</strong>)</strong> : <em>void</em> |
 | public static | <strong>getAll()</strong> : <em>array</em> |
 | public static | <strong>remove(</strong><em>string</em> <strong>$class</strong>, <em>array</em> <strong>$templates=array()</strong>)</strong> : <em>void</em> |
+
+<hr /> 
+### Interface: Arlima_CacheInterface
+
+> Interface for a class that can cache arbitrary data
+
+| Visibility | Function |
+|:-----------|:---------|
+| public | <strong>abstract delete(</strong><em>string</em> <strong>$key</strong>)</strong> : <em>bool</em> |
+| public | <strong>abstract get(</strong><em>string</em> <strong>$key</strong>)</strong> : <em>bool/mixed</em> |
+| public | <strong>abstract set(</strong><em>mixed</em> <strong>$key</strong>, <em>mixed</em> <strong>$val</strong>, <em>int</em> <strong>$expires</strong>)</strong> : <em>void</em> |
 
 <hr /> 
 ### Class: Arlima_CacheManager
@@ -132,7 +145,7 @@
 
 | Visibility | Function |
 |:-----------|:---------|
-| public static | <strong>loadInstance()</strong> : <em>[\Arlima_WP_Cache](#class-arlima_wp_cache)</em> |
+| public static | <strong>loadInstance()</strong> : <em>[\Arlima_CacheInterface](#interface-arlima_cacheinterface)</em> |
 
 <hr /> 
 ### Class: Arlima_CMSFacade
@@ -162,7 +175,7 @@
 | public | <strong>abstract getContentOfPostInGlobalScope()</strong> : <em>mixed</em> |
 | public | <strong>abstract getDBPrefix()</strong> : <em>mixed</em> |
 | public | <strong>abstract getDefaultListAttributes()</strong> : <em>mixed</em> |
-| public | <strong>abstract getExcerpt(</strong><em>mixed</em> <strong>$post_id</strong>, <em>mixed</em> <strong>$excerpt_length=35</strong>, <em>string</em> <strong>$allowed_tags=''</strong>)</strong> : <em>mixed</em> |
+| public | <strong>abstract getExcerpt(</strong><em>mixed</em> <strong>$post_id</strong>, <em>mixed</em> <strong>$excerpt_length=35</strong>, <em>string</em> <strong>$allowed_tags=`''`</strong>)</strong> : <em>mixed</em> |
 | public | <strong>abstract getFileURL(</strong><em>mixed</em> <strong>$file</strong>)</strong> : <em>mixed</em> |
 | public | <strong>abstract getImageData(</strong><em>mixed</em> <strong>$img_id</strong>)</strong> : <em>mixed</em> |
 | public | <strong>abstract getImageURL(</strong><em>mixed</em> <strong>$img_id</strong>)</strong> : <em>mixed</em> |
@@ -182,7 +195,7 @@
 | public | <strong>abstract loadExternalURL(</strong><em>mixed</em> <strong>$url</strong>)</strong> : <em>mixed</em> |
 | public | <strong>abstract loadRelatedPages(</strong><em>mixed</em> <strong>$list</strong>)</strong> : <em>mixed</em> |
 | public | <strong>abstract loadRelatedWidgets(</strong><em>mixed</em> <strong>$list</strong>)</strong> : <em>mixed</em> |
-| public | <strong>abstract postToArlimaArticle(</strong><em>\int/object</em> <strong>$post</strong>, <em>\null/string</em> <strong>$text=null</strong>)</strong> : <em>array</em> |
+| public | <strong>abstract postToArlimaArticle(</strong><em>int/object</em> <strong>$post</strong>, <em>mixed/null/string</em> <strong>$text=null</strong>)</strong> : <em>array</em> |
 | public | <strong>abstract preLoadPosts(</strong><em>mixed</em> <strong>$post_ids</strong>)</strong> : <em>void</em> |
 | public | <strong>abstract prepare(</strong><em>mixed</em> <strong>$sql</strong>, <em>mixed</em> <strong>$params</strong>)</strong> : <em>void</em> |
 | public | <strong>abstract prepareForPostLoop(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>)</strong> : <em>mixed</em><br /><em>Do the preparations necessary before iterating over a set of posts. This function should be called when Arlima imitates an iteration over posts that the underlying system normally does.</em> |
@@ -192,7 +205,7 @@
 | public | <strong>abstract removeRelation(</strong><em>mixed</em> <strong>$post_id</strong>)</strong> : <em>void</em> |
 | public | <strong>abstract resetAfterPostLoop()</strong> : <em>void</em><br /><em>Function that should be called after messing with the internal globals used by the system</em> |
 | public | <strong>abstract runSQLQuery(</strong><em>string</em> <strong>$sql</strong>)</strong> : <em>mixed</em><br /><em>Calls a method on DB and throws Exception if db error occurs</em> |
-| public | <strong>abstract sanitizeText(</strong><em>string</em> <strong>$txt</strong>, <em>string/mixed</em> <strong>$allowed=''</strong>)</strong> : <em>string</em><br /><em>Sanitize text from CMS specific tags/code</em> |
+| public | <strong>abstract sanitizeText(</strong><em>string</em> <strong>$txt</strong>, <em>string/mixed</em> <strong>$allowed=`''`</strong>)</strong> : <em>string</em><br /><em>Sanitize text from CMS specific tags/code</em> |
 | public | <strong>abstract saveImportedLists(</strong><em>mixed</em> <strong>$lists</strong>)</strong> : <em>void</em> |
 | public | <strong>abstract scheduleEvent(</strong><em>mixed</em> <strong>$schedule_time</strong>, <em>mixed</em> <strong>$event</strong>, <em>mixed</em> <strong>$args</strong>)</strong> : <em>void</em> |
 | public | <strong>abstract setPostInGlobalScope(</strong><em>mixed</em> <strong>$id</strong>)</strong> : <em>mixed</em> |
@@ -236,7 +249,7 @@
 
 | Visibility | Function |
 |:-----------|:---------|
-| public static | <strong>currentFileArgs()</strong> : <em>\array|bool</em> |
+| public static | <strong>currentFileArgs()</strong> : <em>array/bool</em> |
 | public | <strong>getFileArgs(</strong><em>string</em> <strong>$file</strong>)</strong> : <em>array</em> |
 | public | <strong>includeFile(</strong><em>string</em> <strong>$file</strong>, <em>array</em> <strong>$args</strong>, <em>[\Arlima_AbstractListRenderingManager](#class-arlima_abstractlistrenderingmanager-abstract)/null</em> <strong>$renderer=null</strong>, <em>[\Arlima_Article](#class-arlima_article)/null</em> <strong>$article=null</strong>)</strong> : <em>string</em> |
 | public static | <strong>isCollectingArgs()</strong> : <em>bool</em> |
@@ -273,7 +286,7 @@
 | public | <strong>getCreated()</strong> : <em>int</em> |
 | public | <strong>getId()</strong> : <em>int</em> |
 | public | <strong>getMaxlength()</strong> : <em>int</em> |
-| public | <strong>getOption(</strong><em>mixed</em> <strong>$name</strong>)</strong> : <em>\string|null</em> |
+| public | <strong>getOption(</strong><em>mixed</em> <strong>$name</strong>)</strong> : <em>string/null</em> |
 | public | <strong>getOptions()</strong> : <em>array</em> |
 | public | <strong>getPublishedVersions()</strong> : <em>array</em> |
 | public | <strong>getScheduledVersions()</strong> : <em>array</em> |
@@ -337,23 +350,23 @@
 | Visibility | Function |
 |:-----------|:---------|
 | public | <strong>__construct(</strong><em>\wpdb</em> <strong>$db=null</strong>, <em>mixed/null</em> <strong>$cache=null</strong>)</strong> : <em>void</em> |
-| public static | <strong>createArticleDataArray(</strong><em>array</em> <strong>$override=array()</strong>)</strong> : <em>array</em><br /><em>The article data is in fact created with javascript in front-end so you can't see this function as the sole creator of article objects. For that reason it might be good to take look at this function once in a while, making sure it generates a similar object as generated with javascript in front-end.</em> |
+| public static | <strong>createArticleDataArray(</strong><em>array</em> <strong>$override=array()</strong>)</strong> : <em>array/[\Arlima_Article](#class-arlima_article)</em><br /><em>The article data is in fact created with javascript in front-end so you can't see this function as the sole creator of article objects. For that reason it might be good to take look at this function once in a while, making sure it generates a similar object as generated with javascript in front-end.</em> |
 | public | <strong>createList(</strong><em>mixed</em> <strong>$title</strong>, <em>mixed</em> <strong>$slug</strong>, <em>array</em> <strong>$options=array()</strong>, <em>mixed/int</em> <strong>$max_length=50</strong>)</strong> : <em>[\Arlima_List](#class-arlima_list)</em><br /><em>Creates a new article list</em> |
 | public static | <strong>databaseUpdates(</strong><em>mixed</em> <strong>$version</strong>)</strong> : <em>void</em> |
 | public | <strong>deleteList(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>)</strong> : <em>void</em> |
 | public | <strong>deleteListVersion(</strong><em>mixed</em> <strong>$version_id</strong>)</strong> : <em>void</em> |
 | public | <strong>getLatestArticle(</strong><em>mixed</em> <strong>$post_id</strong>)</strong> : <em>array</em><br /><em>Get latest article teaser created that is related to given post</em> |
-| public | <strong>getListId(</strong><em>mixed</em> <strong>$slug</strong>)</strong> : <em>\int|bool</em> |
+| public | <strong>getListId(</strong><em>mixed</em> <strong>$slug</strong>)</strong> : <em>int/bool</em> |
 | public | <strong>install()</strong> : <em>void</em><br /><em>Database installer for this plugin.</em> |
 | public | <strong>loadLatestPreview(</strong><em>int</em> <strong>$id</strong>)</strong> : <em>[\Arlima_List](#class-arlima_list)</em><br /><em>Load latest preview version of article list with given id.</em> |
-| public | <strong>loadList(</strong><em>\int/string</em> <strong>$id</strong>, <em>bool/mixed</em> <strong>$version=false</strong>, <em>bool</em> <strong>$include_future_posts=false</strong>)</strong> : <em>[\Arlima_List](#class-arlima_list)</em><br /><em>Future posts will always be included in the list if you're loading a specific version of the list. Otherwise you can use the argument $include_future_posts to control if the list should contain future posts as well. Setting $include_future_posts to true will how ever disable the caching of the article data</em> |
+| public | <strong>loadList(</strong><em>int/string</em> <strong>$id</strong>, <em>bool/mixed</em> <strong>$version=false</strong>, <em>bool</em> <strong>$include_future_posts=false</strong>)</strong> : <em>[\Arlima_List](#class-arlima_list)</em><br /><em>Future posts will always be included in the list if you're loading a specific version of the list. Otherwise you can use the argument $include_future_posts to control if the list should contain future posts as well. Setting $include_future_posts to true will how ever disable the caching of the article data</em> |
 | public | <strong>loadListSlugs()</strong> : <em>array</em><br /><em>will return an array looking like array( stdClass(id => ... title => ... slug => ...) )</em> |
 | public | <strong>loadListsByArticleId(</strong><em>mixed</em> <strong>$post_id</strong>)</strong> : <em>array</em><br /><em>Loads an array with objects containing list id and options that have teasers that are linked to the post with $post_id</em> |
-| public static | <strong>postToArlimaArticle(</strong><em>mixed</em> <strong>$post</strong>, <em>\string/null</em> <strong>$text=null</strong>, <em>array</em> <strong>$override=array()</strong>)</strong> : <em>array</em><br /><em>Takes a post and returns an Arlima article object</em> |
+| public static | <strong>postToArlimaArticle(</strong><em>mixed</em> <strong>$post</strong>, <em>mixed/string/null</em> <strong>$text=null</strong>, <em>array</em> <strong>$override=array()</strong>)</strong> : <em>array</em><br /><em>Takes a post and returns an Arlima article object</em> |
 | public | <strong>saveNewListVersion(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>, <em>mixed</em> <strong>$articles</strong>, <em>mixed</em> <strong>$user_id</strong>, <em>int</em> <strong>$schedule_time</strong>, <em>bool</em> <strong>$preview=false</strong>)</strong> : <em>int</em> |
 | public | <strong>uninstall()</strong> : <em>void</em><br /><em>Removes the database tables created when plugin was installed</em> |
 | public | <strong>updateArticle(</strong><em>int</em> <strong>$id</strong>, <em>array</em> <strong>$data</strong>)</strong> : <em>void</em> |
-| public | <strong>updateArticlePublishDate(</strong><em>\stdClass/WP_Post</em> <strong>$post</strong>)</strong> : <em>void</em><br /><em>Updates publish date for all arlima articles related to given post and clears the cache of the lists where they appear</em> |
+| public | <strong>updateArticlePublishDate(</strong><em>\stdClass/\WP_Post</em> <strong>$post</strong>)</strong> : <em>void</em><br /><em>Updates publish date for all arlima articles related to given post and clears the cache of the lists where they appear</em> |
 | public | <strong>updateListProperties(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>)</strong> : <em>void</em><br /><em>Will update name, slug and options of given list in the database</em> |
 | public | <strong>updateListVersion(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>, <em>array</em> <strong>$articles</strong>, <em>int</em> <strong>$version_id</strong>)</strong> : <em>void</em> |
 
@@ -368,8 +381,8 @@
 | public | <strong>createDatabaseTables()</strong> : <em>void</em> |
 | public | <strong>delete(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>)</strong> : <em>void</em><br /><em>Remove a list from the database</em> |
 | public | <strong>getDatabaseTables()</strong> : <em>array</em> |
-| public | <strong>getListId(</strong><em>mixed</em> <strong>$slug</strong>)</strong> : <em>\int|bool</em> |
-| public | <strong>load(</strong><em>\int/string</em> <strong>$id_or_slug</strong>)</strong> : <em>[\Arlima_List](#class-arlima_list)</em> |
+| public | <strong>getListId(</strong><em>mixed</em> <strong>$slug</strong>)</strong> : <em>int/bool</em> |
+| public | <strong>load(</strong><em>int/string</em> <strong>$id_or_slug</strong>)</strong> : <em>[\Arlima_List](#class-arlima_list)</em> |
 | public | <strong>loadListSlugs()</strong> : <em>array</em><br /><em>Will return an array with info (slug, id and title) about all the lists in the database array( stdClass(id => ... title => ... slug => ...), ... )</em> |
 | public | <strong>update(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>)</strong> : <em>void</em><br /><em>Update a list in the database</em> |
 | public | <strong>updateDatabaseTables(</strong><em>\float</em> <strong>$currently_installed_version</strong>)</strong> : <em>void</em> |
@@ -383,10 +396,10 @@
 
 | Visibility | Function |
 |:-----------|:---------|
-| public | <strong>__construct(</strong><em>[\Arlima_List](#class-arlima_list)/stdClass</em> <strong>$list</strong>, <em>mixed/string</em> <strong>$template_path=null</strong>)</strong> : <em>void</em><br /><em>Class constructor</em> |
+| public | <strong>__construct(</strong><em>[\Arlima_List](#class-arlima_list)/\stdClass</em> <strong>$list</strong>, <em>mixed/string</em> <strong>$template_path=null</strong>)</strong> : <em>void</em><br /><em>Class constructor</em> |
 | protected | <strong>generateArticleHtml(</strong><em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>, <em>int</em> <strong>$index</strong>, <em>mixed</em> <strong>$post</strong>)</strong> : <em>array</em> |
 | protected | <strong>generateListHtml(</strong><em>bool</em> <strong>$output=true</strong>)</strong> : <em>string</em><br /><em>Will render all articles in the arlima list using templates. The template to be used is an option in the article list object (Arlima_List). If no template exists in declared template paths we will fall back on default templates (plugins/arlima/template/[name].tmpl)</em> |
-| protected | <strong>getTemplateToUse(</strong><em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>)</strong> : <em>\null|string</em> |
+| protected | <strong>getTemplateToUse(</strong><em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>)</strong> : <em>null/string</em> |
 
 *This class extends [\Arlima_AbstractListRenderingManager](#class-arlima_abstractlistrenderingmanager-abstract)*
 
@@ -397,7 +410,7 @@
 
 | Visibility | Function |
 |:-----------|:---------|
-| public | <strong>addArticles(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>, <em>\int/bool</em> <strong>$version=false</strong>, <em>bool</em> <strong>$include_future_articles=false</strong>)</strong> : <em>array</em><br /><em>Add articles and current version to given list object</em> |
+| public | <strong>addArticles(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>, <em>bool/int/bool</em> <strong>$version=false</strong>, <em>bool</em> <strong>$include_future_articles=false</strong>)</strong> : <em>array</em><br /><em>Add articles and current version to given list object</em> |
 | public | <strong>addPreviewArticles(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>)</strong> : <em>void</em><br /><em>Add articles and version of latest preview version to given list object</em> |
 | public | <strong>addVersionHistory(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>)</strong> : <em>array</em><br /><em>Add version history data to list and return an array with all published versions</em> |
 | public | <strong>clear(</strong><em>int</em> <strong>$version_id</strong>)</strong> : <em>void</em><br /><em>Removes all articles in a version.</em> |
@@ -411,7 +424,7 @@
 | public | <strong>getDatabaseTables()</strong> : <em>array</em> |
 | public | <strong>getLatestArticle(</strong><em>mixed</em> <strong>$post_id</strong>)</strong> : <em>array</em><br /><em>Get latest article teaser created that is related to given post</em> |
 | public | <strong>loadListVersions(</strong><em>[\Arlima_List](#class-arlima_list)/int</em> <strong>$list</strong>)</strong> : <em>array</em><br /><em>Get an array with all versions that a list has</em> |
-| protected | <strong>toArray(</strong><em>\array/Arlima_Article[]</em> <strong>$articles</strong>)</strong> : <em>mixed</em><br /><em>Convert from articles from objects to arrays and update possibly changed published date of articles</em> |
+| protected | <strong>toArray(</strong><em>array/[\Arlima_Article](#class-arlima_article)[]</em> <strong>$articles</strong>)</strong> : <em>mixed</em><br /><em>Convert from articles from objects to arrays and update possibly changed published date of articles</em> |
 | public | <strong>update(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>, <em>array</em> <strong>$articles</strong>, <em>int</em> <strong>$version_id</strong>)</strong> : <em>void</em><br /><em>Change the article collection belonging to a list version</em> |
 | public | <strong>updateArticle(</strong><em>int</em> <strong>$id</strong>, <em>array</em> <strong>$data</strong>)</strong> : <em>void</em> |
 | public | <strong>updateArticlePublishDate(</strong><em>mixed</em> <strong>$time</strong>, <em>mixed</em> <strong>$post_id</strong>)</strong> : <em>void</em><br /><em>Updates publish date for all arlima articles related to given post and clears the cache of the lists where they appear</em> |
@@ -434,7 +447,7 @@
 <hr /> 
 ### Class: Arlima_PostSearchModifier
 
-> Class working as a container from where you can get or set rules that modifies a search form using WP_Query
+> Class working as a container from where you can get or set rules that modifies a search form using WP_Query. (Maybe this class should reside within the WP namespace...)
 
 | Visibility | Function |
 |:-----------|:---------|
@@ -451,7 +464,7 @@
 |:-----------|:---------|
 | public | <strong>__construct(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>, <em>bool</em> <strong>$echo=true</strong>)</strong> : <em>void</em> |
 | public static | <strong>defaultPostDisplayCallback(</strong><em>int</em> <strong>$article_counter</strong>, <em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>, <em>\WP_Post/bool</em> <strong>$post</strong>, <em>[\Arlima_AbstractListRenderingManager](#class-arlima_abstractlistrenderingmanager-abstract)</em> <strong>$renderer</strong>, <em>bool</em> <strong>$echo</strong>)</strong> : <em>string</em> |
-| protected | <strong>generateArticleHtml(</strong><em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>, <em>int</em> <strong>$index</strong>, <em>\null/stdClass/WP_Post</em> <strong>$post</strong>)</strong> : <em>mixed</em> |
+| protected | <strong>generateArticleHtml(</strong><em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>, <em>int</em> <strong>$index</strong>, <em>null/\stdClass/\WP_Post</em> <strong>$post</strong>)</strong> : <em>mixed</em> |
 | public | <strong>generateListHtml(</strong><em>bool</em> <strong>$output=true</strong>)</strong> : <em>string</em> |
 | public | <strong>setDisplayArticleCallback(</strong><em>\Closure</em> <strong>$func</strong>)</strong> : <em>void</em> |
 
@@ -465,10 +478,22 @@
 | Visibility | Function |
 |:-----------|:---------|
 | protected | <strong>__construct(</strong><em>[\Arlima_TemplatePathResolver](#class-arlima_templatepathresolver)</em> <strong>$tmpl_path_resolver</strong>, <em>[\Arlima_TemplateObjectCreator](#class-arlima_templateobjectcreator)</em> <strong>$obj_creator</strong>, <em>\Mustache_Engine</em> <strong>$mustache</strong>)</strong> : <em>void</em> |
-| public static | <strong>create(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>, <em>\null/string</em> <strong>$template_path=null</strong>)</strong> : <em>[\Arlima_TemplateEngine](#class-arlima_templateengine)</em><br /><em>Factory method for creating instances of the template engine</em> |
+| public static | <strong>create(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>, <em>mixed/null/string</em> <strong>$template_path=null</strong>)</strong> : <em>[\Arlima_TemplateEngineInterface](#interface-arlima_templateengineinterface)</em><br /><em>Factory method for creating instances of the template engine</em> |
 | protected | <strong>loadTemplateObject(</strong><em>string</em> <strong>$template_name</strong>)</strong> : <em>\Mustache_Template</em><br /><em>Load template that should be used for given article.</em> |
-| public | <strong>renderArticle(</strong><em>string</em> <strong>$template_name</strong>, <em>int</em> <strong>$article_counter</strong>, <em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>, <em>object</em> <strong>$post</strong>, <em>string</em> <strong>$child_articles=''</strong>, <em>bool</em> <strong>$child_split_state=false</strong>)</strong> : <em>string</em> |
+| public | <strong>renderArticle(</strong><em>string</em> <strong>$template_name</strong>, <em>int</em> <strong>$article_counter</strong>, <em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>, <em>object</em> <strong>$post</strong>, <em>string</em> <strong>$child_articles=`''`</strong>, <em>bool</em> <strong>$child_split_state=false</strong>)</strong> : <em>string</em> |
 | public | <strong>setDefaultTemplate(</strong><em>mixed</em> <strong>$tmpl_name</strong>)</strong> : <em>bool</em><br /><em>Set which template that should be used as default. Will return false if given template can't be found</em> |
+
+*This class implements [\Arlima_TemplateEngineInterface](#interface-arlima_templateengineinterface)*
+
+<hr /> 
+### Interface: Arlima_TemplateEngineInterface
+
+> Interface for classes that can render Arlima_Article objects
+
+| Visibility | Function |
+|:-----------|:---------|
+| public | <strong>abstract renderArticle(</strong><em>string</em> <strong>$template_name</strong>, <em>int</em> <strong>$article_counter</strong>, <em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>, <em>object/mixed</em> <strong>$post</strong>, <em>string</em> <strong>$child_articles=`''`</strong>, <em>bool</em> <strong>$child_split_state=false</strong>)</strong> : <em>string</em> |
+| public | <strong>abstract setDefaultTemplate(</strong><em>string</em> <strong>$tmpl_name</strong>)</strong> : <em>bool</em><br /><em>Set which template that should be used as default. Will return false if given template can't be found</em> |
 
 <hr /> 
 ### Class: Arlima_TemplateObjectCreator
@@ -482,16 +507,16 @@
 | public | <strong>create(</strong><em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>, <em>mixed</em> <strong>$post</strong>, <em>mixed</em> <strong>$article_counter</strong>, <em>mixed/null</em> <strong>$template_name=null</strong>)</strong> : <em>array</em> |
 | protected | <strong>generateImageData(</strong><em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>, <em>mixed</em> <strong>$article_counter</strong>, <em>mixed</em> <strong>$data</strong>, <em>mixed</em> <strong>$img_opt_size</strong>, <em>mixed</em> <strong>$post</strong>)</strong> : <em>void</em> |
 | protected | <strong>generateStreamerData(</strong><em>mixed</em> <strong>$has_streamer</strong>, <em>mixed</em> <strong>$data</strong>, <em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>)</strong> : <em>void</em> |
-| public | <strong>getChildSplitState()</strong> : <em>\null|array</em> |
+| public | <strong>getChildSplitState()</strong> : <em>null/array</em> |
 | public static | <strong>getFilterSuffix()</strong> : <em>string</em> |
-| public | <strong>getIsChild()</strong> : <em>\bool|string</em> |
+| public | <strong>getIsChild()</strong> : <em>bool/string</em> |
 | public | <strong>getList()</strong> : <em>[\Arlima_List](#class-arlima_list)</em> |
 | public | <strong>setAfterTitleHtml(</strong><em>string</em> <strong>$after_title_html</strong>)</strong> : <em>void</em> |
 | public static | <strong>setArticleWidth(</strong><em>int</em> <strong>$width</strong>)</strong> : <em>void</em> |
 | public | <strong>setBeforeTitleHtml(</strong><em>string</em> <strong>$after_title_html</strong>)</strong> : <em>void</em> |
-| public | <strong>setChildSplitState(</strong><em>\null/array</em> <strong>$split_state</strong>)</strong> : <em>void</em> |
+| public | <strong>setChildSplitState(</strong><em>null/array</em> <strong>$split_state</strong>)</strong> : <em>void</em> |
 | public static | <strong>setFilterSuffix(</strong><em>string</em> <strong>$s</strong>)</strong> : <em>void</em> |
-| public | <strong>setIsChild(</strong><em>\bool/string</em> <strong>$is_child</strong>)</strong> : <em>void</em> |
+| public | <strong>setIsChild(</strong><em>bool/string</em> <strong>$is_child</strong>)</strong> : <em>void</em> |
 | public | <strong>setList(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>)</strong> : <em>void</em> |
 
 <hr /> 
@@ -503,7 +528,7 @@
 |:-----------|:---------|
 | public | <strong>__construct(</strong><em>mixed/array</em> <strong>$paths=null</strong>, <em>bool</em> <strong>$apply_path_filter=true</strong>)</strong> : <em>void</em> |
 | public | <strong>fileToUrl(</strong><em>string</em> <strong>$template_file</strong>)</strong> : <em>string</em><br /><em>Takes a file path to somewhere inside wp-content and turns it into an url.</em> |
-| public | <strong>find(</strong><em>string</em> <strong>$template_name</strong>)</strong> : <em>\bool|string</em><br /><em>Find the path of a template file with given name</em> |
+| public | <strong>find(</strong><em>string</em> <strong>$template_name</strong>)</strong> : <em>bool/string</em><br /><em>Find the path of a template file with given name</em> |
 | public | <strong>getDefaultTemplate()</strong> : <em>string</em> |
 | public | <strong>getPaths()</strong> : <em>array</em><br /><em>Returns all registered template paths</em> |
 | public | <strong>getTemplateFiles()</strong> : <em>array</em><br /><em>Returns all files having the extension .tmpl located in registered template paths</em> |
@@ -518,8 +543,8 @@
 |:-----------|:---------|
 | public static | <strong>getTitleHtml(</strong><em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>, <em>array</em> <strong>$options</strong>, <em>array</em> <strong>$header_classes=array()</strong>)</strong> : <em>string</em> |
 | public static | <strong>linkWrap(</strong><em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>, <em>string</em> <strong>$content</strong>, <em>array</em> <strong>$classes=array()</strong>)</strong> : <em>string</em><br /><em>Wrap given content with an a-element linking to the URL of the article</em> |
-| public static | <strong>resolveURL(</strong><em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>)</strong> : <em>\null|string</em><br /><em>As of 3.1 the article is an object that has this method implemented</em> |
-| public static | <strong>shorten(</strong><em>mixed</em> <strong>$text</strong>, <em>mixed/int</em> <strong>$num_words=24</strong>, <em>string</em> <strong>$allowed_tags=''</strong>)</strong> : <em>string</em><br /><em>Shortens any text to number of words.</em> |
+| public static | <strong>resolveURL(</strong><em>[\Arlima_Article](#class-arlima_article)</em> <strong>$article</strong>)</strong> : <em>null/string</em><br /><em>As of 3.1 the article is an object that has this method implemented</em> |
+| public static | <strong>shorten(</strong><em>mixed</em> <strong>$text</strong>, <em>mixed/int</em> <strong>$num_words=24</strong>, <em>string</em> <strong>$allowed_tags=`''`</strong>)</strong> : <em>string</em><br /><em>Shortens any text to number of words.</em> |
 | public static | <strong>timeStamp()</strong> : <em>int</em><br /><em>Get unix timestamp</em> |
 | public static | <strong>versionNumberToFloat(</strong><em>string</em> <strong>$num</strong>)</strong> : <em>\float</em> |
 | public static | <strong>warnAboutDeprecation(</strong><em>string</em> <strong>$func</strong>, <em>string</em> <strong>$new</strong>)</strong> : <em>void</em> |
@@ -543,7 +568,7 @@
 | public static | <strong>outputLessJS()</strong> : <em>void</em> |
 | public | <strong>abstract parentSlug()</strong> : <em>string</em><br /><em>Menu slug of parent page. Return empty string to set as parent page</em> |
 | public | <strong>registerPage()</strong> : <em>void</em><br /><em>Registers the page and enqueue's the js and css in case this page is being visited.</em> |
-| protected | <strong>requestedAdminPage()</strong> : <em>\string|bool</em> |
+| protected | <strong>requestedAdminPage()</strong> : <em>string/bool</em> |
 | public | <strong>scripts()</strong> : <em>array</em> |
 | public | <strong>setPlugin(</strong><em>mixed</em> <strong>$plugin</strong>)</strong> : <em>void</em> |
 | public | <strong>abstract slug()</strong> : <em>string</em><br /><em>slug used for this admin page</em> |
@@ -561,14 +586,14 @@
 | public | <strong>connectAttachmentToPost()</strong> : <em>void</em><br /><em>Connect wordpress attachment to post</em> |
 | public | <strong>deleteListVersion()</strong> : <em>void</em><br /><em>Deletes a list version</em> |
 | public | <strong>duplicateImage()</strong> : <em>void</em><br /><em>Make copy of an wordpress attachment</em> |
-| protected | <strong>getArticlesFromRequest()</strong> : <em>\array|mixed</em> |
+| protected | <strong>getArticlesFromRequest()</strong> : <em>array/mixed</em> |
 | public | <strong>getAttachedImages()</strong> : <em>mixed</em><br /><em>Get post attachments</em> |
 | public | <strong>getListSetup()</strong> : <em>mixed</em><br /><em>Get the list setup for currently logged in user</em> |
 | public | <strong>getPost()</strong> : <em>mixed</em><br /><em>Get wordpress posts in json format</em> |
 | public | <strong>getScissors()</strong> : <em>mixed</em> |
 | public | <strong>importList()</strong> : <em>void</em><br /><em>Import an external arlima list or RSS feed</em> |
 | public | <strong>initActions()</strong> : <em>void</em><br /><em>Setup all ajax functions</em> |
-| protected | <strong>listToJSON(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>, <em>string</em> <strong>$preview_url</strong>, <em>int</em> <strong>$preview_width</strong>)</strong> : <em>\mixed|string|void</em> |
+| protected | <strong>listToJSON(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>, <em>string</em> <strong>$preview_url</strong>, <em>int</em> <strong>$preview_width</strong>)</strong> : <em>mixed/string/void</em> |
 | public | <strong>loadListData()</strong> : <em>mixed</em><br /><em>Fetches an arlima list and outputs it in widget form</em> |
 | public | <strong>prependArticle()</strong> : <em>void</em><br /><em>Prepend an article to the top of a list</em> |
 | public | <strong>printCustomTemplates()</strong> : <em>void</em><br /><em>Get arlima templates</em> |
@@ -590,8 +615,10 @@
 | Visibility | Function |
 |:-----------|:---------|
 | public | <strong>delete(</strong><em>string</em> <strong>$key</strong>)</strong> : <em>bool</em> |
-| public | <strong>get(</strong><em>string</em> <strong>$key</strong>)</strong> : <em>\bool|mixed</em> |
+| public | <strong>get(</strong><em>string</em> <strong>$key</strong>)</strong> : <em>bool/mixed</em> |
 | public | <strong>set(</strong><em>mixed</em> <strong>$key</strong>, <em>mixed</em> <strong>$val</strong>, <em>int</em> <strong>$expires</strong>)</strong> : <em>void</em> |
+
+*This class implements [\Arlima_CacheInterface](#interface-arlima_cacheinterface)*
 
 <hr /> 
 ### Class: Arlima_WP_Facade
@@ -610,7 +637,7 @@
 | public | <strong>getContentOfPostInGlobalScope()</strong> : <em>mixed</em> |
 | public | <strong>getDBPrefix()</strong> : <em>mixed</em> |
 | public | <strong>getDefaultListAttributes()</strong> : <em>array</em> |
-| public | <strong>getExcerpt(</strong><em>mixed</em> <strong>$post_id</strong>, <em>mixed</em> <strong>$excerpt_length=35</strong>, <em>string</em> <strong>$allowed_tags=''</strong>)</strong> : <em>mixed</em> |
+| public | <strong>getExcerpt(</strong><em>mixed</em> <strong>$post_id</strong>, <em>mixed</em> <strong>$excerpt_length=35</strong>, <em>string</em> <strong>$allowed_tags=`''`</strong>)</strong> : <em>mixed</em> |
 | public | <strong>getFileURL(</strong><em>mixed</em> <strong>$file</strong>)</strong> : <em>mixed</em> |
 | public | <strong>getImageData(</strong><em>mixed</em> <strong>$img_id</strong>)</strong> : <em>mixed</em> |
 | public | <strong>getImageURL(</strong><em>mixed</em> <strong>$img_id</strong>)</strong> : <em>mixed</em> |
@@ -622,7 +649,7 @@
 | public | <strong>getPostTimeStamp(</strong><em>mixed</em> <strong>$p</strong>)</strong> : <em>mixed</em> |
 | public | <strong>getPostURL(</strong><em>mixed</em> <strong>$id</strong>)</strong> : <em>mixed</em> |
 | public | <strong>getQueriedPageId()</strong> : <em>mixed</em> |
-| public | <strong>getRelationData(</strong><em>int</em> <strong>$post_id</strong>)</strong> : <em>\array|bool</em><br /><em>Returns false if not relation is made</em> |
+| public | <strong>getRelationData(</strong><em>int</em> <strong>$post_id</strong>)</strong> : <em>array/bool</em><br /><em>Returns false if not relation is made</em> |
 | public | <strong>havePostsInLoop()</strong> : <em>bool</em> |
 | public | <strong>humanTimeDiff(</strong><em>mixed</em> <strong>$time</strong>)</strong> : <em>void</em> |
 | public | <strong>initLocalization()</strong> : <em>void</em> |
@@ -630,7 +657,7 @@
 | public | <strong>loadExternalURL(</strong><em>mixed</em> <strong>$url</strong>)</strong> : <em>mixed</em> |
 | public | <strong>loadRelatedPages(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>)</strong> : <em>\stdClass[]</em> |
 | public | <strong>loadRelatedWidgets(</strong><em>[\Arlima_List](#class-arlima_list)</em> <strong>$list</strong>)</strong> : <em>array</em><br /><em>Returns an array with info about widgets that's related to the list</em> |
-| public | <strong>postToArlimaArticle(</strong><em>\int/object</em> <strong>$post</strong>, <em>array</em> <strong>$override=array()</strong>)</strong> : <em>array</em> |
+| public | <strong>postToArlimaArticle(</strong><em>int/object</em> <strong>$post</strong>, <em>array</em> <strong>$override=array()</strong>)</strong> : <em>array</em> |
 | public | <strong>preLoadPosts(</strong><em>mixed</em> <strong>$post_ids</strong>)</strong> : <em>void</em> |
 | public | <strong>prepare(</strong><em>mixed</em> <strong>$sql</strong>, <em>mixed</em> <strong>$params</strong>)</strong> : <em>void</em> |
 | public | <strong>prepareForPostLoop(</strong><em>mixed</em> <strong>$list</strong>)</strong> : <em>void</em> |
@@ -640,12 +667,12 @@
 | public | <strong>removeRelation(</strong><em>int</em> <strong>$post_id</strong>)</strong> : <em>void</em> |
 | public | <strong>resetAfterPostLoop()</strong> : <em>void</em> |
 | public | <strong>runSQLQuery(</strong><em>mixed</em> <strong>$sql</strong>)</strong> : <em>void</em> |
-| public | <strong>sanitizeText(</strong><em>mixed</em> <strong>$txt</strong>, <em>string</em> <strong>$allowed=''</strong>)</strong> : <em>void</em> |
+| public | <strong>sanitizeText(</strong><em>mixed</em> <strong>$txt</strong>, <em>string</em> <strong>$allowed=`''`</strong>)</strong> : <em>void</em> |
 | public | <strong>saveImportedLists(</strong><em>mixed</em> <strong>$lists</strong>)</strong> : <em>void</em> |
 | public | <strong>scheduleEvent(</strong><em>mixed</em> <strong>$schedule_time</strong>, <em>mixed</em> <strong>$event</strong>, <em>mixed</em> <strong>$args</strong>)</strong> : <em>void</em> |
 | public | <strong>setPostInGlobalScope(</strong><em>mixed</em> <strong>$post</strong>)</strong> : <em>void</em> |
 
-*This class implements Arlima_CMSInterface*
+*This class implements [\Arlima_CMSInterface](#interface-arlima_cmsinterface)*
 
 <hr /> 
 ### Class: Arlima_WP_ImageVersionManager
@@ -654,10 +681,10 @@
 
 | Visibility | Function |
 |:-----------|:---------|
-| public | <strong>__construct(</strong><em>int</em> <strong>$id</strong>, <em>[\Arlima_WP_Plugin](#class-arlima_wp_plugin)/int</em> <strong>$plugin_or_img_quality=100</strong>)</strong> : <em>void</em> |
+| public | <strong>__construct(</strong><em>int</em> <strong>$id</strong>, <em>mixed/[\Arlima_WP_Plugin](#class-arlima_wp_plugin)/int</em> <strong>$plugin_or_img_quality=100</strong>)</strong> : <em>void</em> |
 | public | <strong>getVersionFile(</strong><em>int</em> <strong>$max_width</strong>)</strong> : <em>array With relative file path and timestamp when first image version was created</em> |
 | public | <strong>getVersionURL(</strong><em>int</em> <strong>$max_width</strong>)</strong> : <em>string</em><br /><em>Generates a new version</em> |
-| public | <strong>getVersions(</strong><em>\array/null</em> <strong>$meta=null</strong>, <em>bool</em> <strong>$as_url=false</strong>)</strong> : <em>array</em><br /><em>Get paths to all generated arlima version</em> |
+| public | <strong>getVersions(</strong><em>mixed/array/null</em> <strong>$meta=null</strong>, <em>bool</em> <strong>$as_url=false</strong>)</strong> : <em>array</em><br /><em>Get paths to all generated arlima version</em> |
 | public static | <strong>registerFilters()</strong> : <em>void</em><br /><em>Removes all generated versions when attachments gets deleted</em> |
 | public static | <strong>removeVersions(</strong><em>mixed/int</em> <strong>$attach_id=null</strong>)</strong> : <em>void</em><br /><em>Removes all image versions created for given attachment</em> |
 
@@ -749,7 +776,7 @@
 | public | <strong>pageMetaBox()</strong> : <em>void</em> |
 | public | <strong>postMetaBox()</strong> : <em>void</em><br /><em>Content of meta box used to send a wordpress post immediately from post edit page in wp-admin to an arlima list</em> |
 | public static | <strong>publishScheduledList(</strong><em>int</em> <strong>$list_id</strong>, <em>int</em> <strong>$version_id</strong>)</strong> : <em>void</em><br /><em>Publishes a scheduled arlima list</em> |
-| public static | <strong>saveImageAsAttachment(</strong><em>string</em> <strong>$base64_img</strong>, <em>string</em> <strong>$file_name</strong>, <em>string</em> <strong>$connected_post=''</strong>)</strong> : <em>int The attachment ID</em><br /><em>Create a wordpress attachment out of a string with base64 encoded image binary</em> |
+| public static | <strong>saveImageAsAttachment(</strong><em>string</em> <strong>$base64_img</strong>, <em>string</em> <strong>$file_name</strong>, <em>string</em> <strong>$connected_post=`''`</strong>)</strong> : <em>int The attachment ID</em><br /><em>Create a wordpress attachment out of a string with base64 encoded image binary</em> |
 | public static | <strong>saveImageFileAsAttachment(</strong><em>mixed</em> <strong>$img_file</strong>, <em>mixed</em> <strong>$file_name</strong>, <em>mixed</em> <strong>$connected_post</strong>)</strong> : <em>int</em> |
 | public | <strong>savePageMetaBox(</strong><em>mixed</em> <strong>$post_id</strong>)</strong> : <em>void</em> |
 | public | <strong>saveSettings(</strong><em>array</em> <strong>$setting</strong>)</strong> : <em>void</em> |
@@ -768,8 +795,8 @@
 
 | Visibility | Function |
 |:-----------|:---------|
-| public | <strong>__construct(</strong><em>mixed/string</em> <strong>$id=null</strong>, <em>string</em> <strong>$name='Arlima Widget'</strong>)</strong> : <em>void</em> |
-| public | <strong>form(</strong><em>array</em> <strong>$instance</strong>)</strong> : <em>\string|void</em> |
+| public | <strong>__construct(</strong><em>mixed/string</em> <strong>$id=null</strong>, <em>string</em> <strong>$name=`'Arlima Widget'`</strong>)</strong> : <em>void</em> |
+| public | <strong>form(</strong><em>array</em> <strong>$instance</strong>)</strong> : <em>string/void</em> |
 | public | <strong>update(</strong><em>array</em> <strong>$new_instance</strong>, <em>array</em> <strong>$old_instance</strong>)</strong> : <em>array</em> |
 | public | <strong>widget(</strong><em>array</em> <strong>$args</strong>, <em>array</em> <strong>$instance</strong>)</strong> : <em>void</em> |
 
