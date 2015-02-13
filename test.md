@@ -39,7 +39,7 @@
 - [Arlima_WPLoop](#class-arlima_wploop)
 
 <hr /> 
-### Class: Arlima_AbstractListRenderingManager (abstract)
+### <strike>Class: Arlima_AbstractListRenderingManager (abstract)</strike>
 
 > Abstract class extended by classes responsible of rendering an Arlima article list
 
